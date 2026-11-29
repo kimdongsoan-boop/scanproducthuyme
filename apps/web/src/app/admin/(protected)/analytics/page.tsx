@@ -1,16 +1,19 @@
+import { AnalyticsDashboard } from "@/components/admin/AnalyticsDashboard";
+
 export default function AdminAnalyticsPage() {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-      <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">
-        ScanProduct Admin
-      </p>
-      <h1 className="mt-1 text-2xl font-bold text-slate-900">
-        Thống Kê Thực Nghiệm (/admin/analytics)
-      </h1>
-      <p className="mt-2 text-sm text-slate-600">
-        Khung trang báo cáo tỉ lệ Top-1/Top-3 &amp; độ trễ từ scan_logs — sẽ
-        triển khai ở Task 5.3.
-      </p>
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+          Thống Kê Thực Nghiệm Đồ Án
+        </h1>
+        <p className="text-xs text-slate-600 sm:text-sm">
+          Tổng hợp tỉ lệ nhận diện Top-1 / Top-3, độ trễ toàn trình và phản hồi
+          chỉnh sửa thu ngân từ bảng dữ liệu thực tế <code>scan_logs</code>.
+        </p>
+      </div>
+
+      <AnalyticsDashboard />
     </div>
   );
 }

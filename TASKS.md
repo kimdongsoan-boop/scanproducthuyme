@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Đang triển khai Phase 5 (Xong Task 5.2 → Sẵn sàng Task 5.3)`
-> **Tiến độ tổng thể:** `15 / 18 Atomic Tasks` (83.3%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 5.2)
-> **Last Stable Git Commit:** `7ded5e9 (Task 5.1) → feat(phase-5.2): build 4-step zero-retraining ai onboarding studio`
+> **Trạng thái hiện tại:** `Hoàn thành Phase 5 (Task 5.1 → 5.3) → Sẵn sàng Phase 6 (Task 6.1)`
+> **Tiến độ tổng thể:** `16 / 18 Atomic Tasks` (88.9%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 5.3)
+> **Last Stable Git Commit:** `23209b2 (Task 5.2) → feat(phase-5.3): add experimental analytics dashboard and csv export for thesis evaluation`
 
 ---
 
@@ -258,7 +258,7 @@
   - **Verify:** `cd apps/web && npm run build` đạt `Exit code 0`.
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-5.2): build 4-step zero-retraining ai onboarding studio"`
 
-- [ ] **Task 5.3 — Dashboard Thống Kê Thực Nghiệm Đồ Án (`/admin/analytics`)**
+- [x] **Task 5.3 — Dashboard Thống Kê Thực Nghiệm Đồ Án (`/admin/analytics`)**
   - **Context/Skill cần đọc:** `.agents/skills/supabase-pgvector/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/src/app/admin/analytics/page.tsx`
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 5.2 (OnboardingStepper 4 bước Zero-Retraining & /admin/(protected)/onboarding/page.tsx)`
-- **Task kế tiếp cần làm:** `Task 5.3 (Dashboard Thống Kê Thực Nghiệm Đồ Án tại /admin/(protected)/analytics/page.tsx)`
-- **Lưu ý / Rủi ro đang mở:** `OnboardingStepper tái sử dụng CameraViewport (mode="onboarding") và hỗ trợ chế độ bổ sung góc qua ?family_id=<uuid>.`
+- **Task hoàn thành gần nhất:** `Task 5.3 (AnalyticsDashboard với 4 KPI thực nghiệm, biểu đồ CSS/SVG, Top nhóm hay bị sửa & Xuất CSV Đồ án)`
+- **Task kế tiếp cần làm:** `Task 6.1 (Docker Compose Local AI + Cloudflare Tunnel HTTPS & Hướng dẫn Deploy Vercel)`
+- **Lưu ý / Rủi ro đang mở:** `Toàn bộ Phase 1–5 (Database, AI Engine, Proxy APIs, PWA /scan /pos /catalog & Admin Studio) đã hoàn tất; Phase 6 tập trung triển khai & benchmark.`

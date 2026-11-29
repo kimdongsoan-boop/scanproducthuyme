@@ -77,3 +77,21 @@ export const ANGLE_TAG_LABELS: Record<AngleTag, string> = {
   closeup: "Cận cảnh",
   other: "Góc khác",
 };
+
+export interface AdminCorrectedFamilyStat {
+  family_id: string;
+  family_name: string;
+  correction_count: number;
+}
+
+export interface AdminAnalyticsResponse {
+  total_scans: number;
+  confirmed_scans: number;
+  top1_accuracy: number;
+  top3_accuracy: number;
+  correction_rate: number;
+  avg_latency_ms: number;
+  avg_latency_single_ms: number;
+  avg_latency_multi_ms: number;
+  most_corrected_families: AdminCorrectedFamilyStat[];
+}
