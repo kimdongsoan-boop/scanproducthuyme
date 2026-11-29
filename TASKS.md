@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Phase 3 (Task 3.1 → 3.3) → Sẵn sàng Phase 4 (Task 4.1)`
-> **Tiến độ tổng thể:** `10 / 18 Atomic Tasks` (55.6%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 3.3)
-> **Last Stable Git Commit:** `faddef3 (Task 3.2) → feat(phase-3.3): implement single multiview voting, multi-table pos grouping and scan log feedback apis`
+> **Trạng thái hiện tại:** `Đang triển khai Phase 4 (Xong Task 4.1 → Sẵn sàng Task 4.2)`
+> **Tiến độ tổng thể:** `11 / 18 Atomic Tasks` (61.1%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 4.1)
+> **Last Stable Git Commit:** `4016453 (Task 3.3) → feat(phase-4.1): setup pwa manifest, zustand pos store, canvas image compressor and mobile app shell`
 
 ---
 
@@ -197,7 +197,7 @@
 
 ## PHASE 4: PWA CORE — CAMERA AI, POS & CATALOG
 
-- [ ] **Task 4.1 — Design System (Industrial Mobile-First), Zustand POS Store, Canvas Compressor & Serwist PWA**
+- [x] **Task 4.1 — Design System (Industrial Mobile-First), Zustand POS Store, Canvas Compressor & Serwist PWA**
   - **Context/Skill cần đọc:** `.agents/skills/pwa-camera-pos/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/package.json` (cài `zustand`, `@serwist/next`, `serwist`)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 3.3 (voting.ts, pos-grouper.ts, scan-logger.ts, /api/scan/single, /api/scan/multi, /api/scan/logs/[id])`
-- **Task kế tiếp cần làm:** `Task 4.1 (PWA Design System, Zustand POS Store, Canvas Compressor & Serwist PWA)`
-- **Lưu ý / Rủi ro đang mở:** `Toàn bộ API Backend + Proxy Gateway (Phase 1–3) đã hoàn tất; Task 4.1 sẽ cài thêm zustand, @serwist/next, serwist.`
+- **Task hoàn thành gần nhất:** `Task 4.1 (Industrial Design System, Zustand POS Store, Canvas Compressor, AppShell & Serwist PWA)`
+- **Task kế tiếp cần làm:** `Task 4.2 (Màn hình /scan — CameraViewport, MultiViewTray & ScanResultSheet)`
+- **Lưu ý / Rủi ro đang mở:** `Chú ý scripts.build dùng next build --webpack để @serwist/next sinh public/sw.js; public/sw.js* đã được chặn trong .gitignore và eslint.config.mjs.`

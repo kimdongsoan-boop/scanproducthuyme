@@ -37,6 +37,12 @@ htmlcov/
 services/ai-engine/weights/*
 !services/ai-engine/weights/.gitkeep
 
+# ── Serwist PWA Generated Files ──
+apps/web/public/sw.js
+apps/web/public/sw.js.map
+apps/web/public/swe-worker-*.js
+apps/web/public/swe-worker-*.js.map
+
 # ── OS / Editor ──
 .DS_Store
 Thumbs.db
