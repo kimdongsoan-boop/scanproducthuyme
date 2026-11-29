@@ -15,6 +15,8 @@ from app.schemas import (
     HealthResponse,
 )
 from app.security import ApiError, verify_api_key
+from app.vision.embedder import ModelNotLoadedError
+from app.vision.registry import VisionRegistry
 
 
 def _error_response(
@@ -33,8 +35,11 @@ def _error_response(
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Initialize startup singleton placeholders for ONNX models."""
-    app.state.models_loaded = {"dinov2": False, "fastsam": False}
+    """Load singleton ONNX vision models once on FastAPI startup."""
+    registry = VisionRegistry()
+    status = registry.load_models(get_settings())
+    app.state.vision_registry = registry
+    app.state.models_loaded = status
     yield
 
 
@@ -54,6 +59,21 @@ async def api_error_handler(_request: Request, exc: ApiError) -> JSONResponse:
         error_code=exc.error_code,
         message=exc.message,
         details=exc.details,
+    )
+
+
+@app.exception_handler(ModelNotLoadedError)
+async def model_not_loaded_handler(
+    request: Request, exc: ModelNotLoadedError
+) -> JSONResponse:
+    models_detail = getattr(
+        request.app.state, "models_loaded", {"dinov2": False, "fastsam": False}
+    )
+    return _error_response(
+        status_code=503,
+        error_code="AI_OFFLINE",
+        message=str(exc),
+        details={"models_loaded": models_detail},
     )
 
 

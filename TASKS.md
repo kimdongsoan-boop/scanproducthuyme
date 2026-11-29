@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Task 2.1 → Sẵn sàng Task 2.2`
-> **Tiến độ tổng thể:** `4 / 18 Atomic Tasks` (22.2%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 2.1)
-> **Last Stable Git Commit:** `1bac857 (Task 1.3) → feat(phase-2.1): scaffold stateless fastapi ai-engine with auth, schemas and dockerfile`
+> **Trạng thái hiện tại:** `Hoàn thành Task 2.2 → Sẵn sàng Task 2.3`
+> **Tiến độ tổng thể:** `5 / 18 Atomic Tasks` (27.8%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 2.2)
+> **Last Stable Git Commit:** `f749dd7 (Task 2.1) → feat(phase-2.2): add onnx dinov2-384 embedder, fastsam segmenter, clahe and laplacian check`
 
 ---
 
@@ -107,7 +107,7 @@
   - **Verify:** `pytest services/ai-engine/tests/test_health.py` pass 100% (test cả `/health` 200 OK và chặn 401 khi thiếu/sai `X-AI-API-Key`).
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-2.1): scaffold stateless fastapi ai-engine with auth, schemas and dockerfile"`
 
-- [ ] **Task 2.2 — Singleton ONNX Runtime (`DINOv2-small` 384-dim + `FastSAM-s`), Tiền xử lý CLAHE & Lọc mờ Laplacian**
+- [x] **Task 2.2 — Singleton ONNX Runtime (`DINOv2-small` 384-dim + `FastSAM-s`), Tiền xử lý CLAHE & Lọc mờ Laplacian**
   - **Context/Skill cần đọc:** `.agents/skills/cv-aruco-pipeline/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `services/ai-engine/scripts/export_models.py` (script chạy 1 lần ở máy dev để tải/xuất `dinov2_vits14.onnx` (input `224x224`, output L2-normalized `384-dim`) và `fastsam_s.onnx` vào `services/ai-engine/weights/` kèm kiểm tra checksum/shape)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 2.1 (services/ai-engine FastAPI stateless, schemas, X-AI-API-Key, Dockerfile, test_health.py)`
-- **Task kế tiếp cần làm:** `Task 2.2 (Singleton ONNX Runtime DINOv2-384 + FastSAM-s, CLAHE & Laplacian check)`
-- **Lưu ý / Rủi ro đang mở:** `Chưa tải model weights (.onnx) — sẽ thực hiện ở Task 2.2.`
+- **Task hoàn thành gần nhất:** `Task 2.2 (app/vision/preprocess, embedder, segmenter, registry + scripts/export_models.py + test_vision_core.py)`
+- **Task kế tiếp cần làm:** `Task 2.3 (POST /ai/v1/embed-single & POST /ai/v1/extract-sample)`
+- **Lưu ý / Rủi ro đang mở:** `Để xuất model DINOv2 ONNX thật khi cần test E2E, cài scripts/requirements-export.txt ở env tách biệt và chạy scripts/export_models.py --model dinov2.`
