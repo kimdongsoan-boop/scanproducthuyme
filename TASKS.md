@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Đang triển khai Phase 6 (Xong Task 6.1 → Sẵn sàng Task 6.2 cuối cùng)`
-> **Tiến độ tổng thể:** `17 / 18 Atomic Tasks` (94.4%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 6.1)
-> **Last Stable Git Commit:** `bacea24 (Task 5.3) → chore(phase-6.1): add docker compose local setup and hybrid cloud deployment guide`
+> **Trạng thái hiện tại:** `HOÀN THÀNH TOÀN BỘ MVP (Phase 1 → Phase 6 | 18 / 18 Tasks)`
+> **Tiến độ tổng thể:** `18 / 18 Atomic Tasks` (100.0%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 6.2 — Full System Audit)
+> **Last Stable Git Commit:** `27841ee (Task 6.1) → chore(phase-6.2): add thesis accuracy benchmark script and complete full system audit`
 
 ---
 
@@ -286,7 +286,7 @@
     - `cd apps/web && npm run build` đạt `Exit code 0`.
   - **Git Checkpoint:** `git add . ; git commit -m "chore(phase-6.1): add docker compose local setup and hybrid cloud deployment guide"`
 
-- [ ] **Task 6.2 — Script Benchmark Đồ Án (30 Nhóm Linh Kiện) & Full System Security/UX Audit**
+- [x] **Task 6.2 — Script Benchmark Đồ Án (30 Nhóm Linh Kiện) & Full System Security/UX Audit**
   - **Context/Skill cần đọc:** `AGENTS.md`, toàn bộ 4 file `.agents/skills/*/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `services/ai-engine/scripts/benchmark_accuracy.py` (script chạy đánh giá định lượng trên tập ảnh test chia thư mục theo nhóm sản phẩm: xuất bảng Top-1 Accuracy, Top-3 Accuracy, độ trễ trung bình ms, phân bố điểm Similarity để chọn ngưỡng tối ưu thay vì đoán mò `0.72`, và Confusion Matrix dạng CSV)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 6.1 (services/ai-engine/docker-compose.yml, apps/web/vercel.json & docs/DEPLOYMENT.md)`
-- **Task kế tiếp cần làm:** `Task 6.2 (Script benchmark_accuracy.py 30 nhóm linh kiện & Full System Security/UX Audit)`
-- **Lưu ý / Rủi ro đang mở:** `Task 6.1 đã kiểm chứng docker compose config và npm run build (webpack) xanh 100%; còn 1 task cuối cùng (Task 6.2).`
+- **Task hoàn thành gần nhất:** `Task 6.2 (benchmark_accuracy.py, test_benchmark_script.py & Full 4-Layer Security/Architecture Audit)`
+- **Task kế tiếp cần làm:** `Hoàn thành 18 / 18 Atomic Tasks — Sẵn sàng export ONNX weights, chạy benchmark thực nghiệm và deploy Vercel + Cloudflare Tunnel theo docs/DEPLOYMENT.md`
+- **Lưu ý / Rủi ro đang mở:** `Toàn bộ 27/27 pytest, next build --webpack, docker compose config và kiểm tra bảo mật 59 file TS/TSX đều xanh 100%; không có lỗ hổng bảo mật hay rò rỉ scope P1.`
