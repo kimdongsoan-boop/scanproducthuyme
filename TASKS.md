@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Phase 2 (Task 2.1 → 2.4) → Sẵn sàng Phase 3 (Task 3.1)`
-> **Tiến độ tổng thể:** `7 / 18 Atomic Tasks` (38.9%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 2.4)
-> **Last Stable Git Commit:** `73a4468 (Task 2.3) → feat(phase-2.4): implement aruco homography mm-measurement pipeline and multi-item table endpoint`
+> **Trạng thái hiện tại:** `Hoàn thành Task 3.1 → Sẵn sàng Task 3.2`
+> **Tiến độ tổng thể:** `8 / 18 Atomic Tasks` (44.4%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 3.1)
+> **Last Stable Git Commit:** `a0e410c (Task 2.4) → feat(phase-3.1): build secure ai proxy client with 8s timeout and admin onboarding embed route`
 
 ---
 
@@ -156,7 +156,7 @@
 
 ## PHASE 3: NEXT.JS API PROXY GATEWAY & ADMIN CRUD APIS
 
-- [ ] **Task 3.1 — Xây dựng AI Proxy Gateway Core (`ai/proxy.ts`) & `POST /api/admin/onboarding/embed`**
+- [x] **Task 3.1 — Xây dựng AI Proxy Gateway Core (`ai/proxy.ts`) & `POST /api/admin/onboarding/embed`**
   - **Context/Skill cần đọc:** `.agents/skills/ai-proxy-gateway/SKILL.md`, `.agents/skills/supabase-pgvector/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/src/lib/ai/proxy.ts` (hàm dùng chung gọi `AI_ENGINE_URL` kèm header `X-AI-API-Key`, bắt buộc `AbortController` timeout `8000ms`, kiểm tra tổng kích thước `FormData` `< 4MB` trước khi gửi, chuẩn hóa mọi lỗi mạng/timeout/5xx thành HTTP `503` `{ error_code: "AI_OFFLINE" }`)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 2.4 (table_pipeline.py, POST /ai/v1/analyze-table, generate_aruco_mat.py, test_table_pipeline.py)`
-- **Task kế tiếp cần làm:** `Task 3.1 (AI Proxy Gateway Core & POST /api/admin/onboarding/embed)`
-- **Lưu ý / Rủi ro đang mở:** `TableDetectionItem.length_mm/width_mm hỗ trợ null khi use_aruco=false; cần đồng bộ length_mm/width_mm: number | null trong apps/web/src/types/ai.ts ở Phase 3.`
+- **Task hoàn thành gần nhất:** `Task 3.1 (lib/ai/proxy.ts, lib/auth/admin-guard.ts, /api/health/ai, /api/admin/onboarding/embed)`
+- **Task kế tiếp cần làm:** `Task 3.2 (Public /api/catalog & Admin CRUD /api/admin/* + /api/admin/analytics)`
+- **Lưu ý / Rủi ro đang mở:** `Đã đồng bộ ai.ts (length_mm/width_mm nullable, models_detail, error message) khớp 1:1 với services/ai-engine/app/schemas.py.`

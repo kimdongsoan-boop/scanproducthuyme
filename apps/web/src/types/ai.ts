@@ -19,6 +19,7 @@ export interface AiErrorDetail {
 export interface AiErrorResponse {
   success: false;
   error_code: AiErrorCode;
+  message: string;
   error: AiErrorDetail;
 }
 
@@ -26,6 +27,7 @@ export interface AiErrorResponse {
 export interface AiHealthResponse {
   status: "ok" | "degraded";
   models_loaded: boolean;
+  models_detail?: Record<string, boolean>;
   embedding_dim: 384;
   version: string;
 }
@@ -77,8 +79,8 @@ export interface TableDetectionRaw {
   det_id: number;
   bbox_norm: BoundingBoxNorm;
   rotated_box_norm: RotatedBoxNorm;
-  length_mm: number;
-  width_mm: number;
+  length_mm: number | null;
+  width_mm: number | null;
   embedding: number[];
 }
 
@@ -134,8 +136,8 @@ export interface TableDetectionMatched {
   det_id: number;
   bbox_norm: BoundingBoxNorm;
   rotated_box_norm: RotatedBoxNorm;
-  length_mm: number;
-  width_mm: number;
+  length_mm: number | null;
+  width_mm: number | null;
   matched: boolean;
   selected_family: ScanFamilyCandidate | null;
   selected_variant: ProductVariantOption | null;
