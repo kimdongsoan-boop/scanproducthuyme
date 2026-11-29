@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Task 1.1 Complete` → Sẵn sàng bắt đầu **Task 1.2**
-> **Tiến độ tổng thể:** `1 / 18 Atomic Tasks` (5.6%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 1.1)
-> **Last Stable Git Commit:** `chore(phase-1.1): init monorepo web app, route skeletons and root gitignore`
+> **Trạng thái hiện tại:** `Hoàn thành Task 1.2 → Sẵn sàng Task 1.3`
+> **Tiến độ tổng thể:** `2 / 18 Atomic Tasks` (11.1%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 1.2)
+> **Last Stable Git Commit:** `5dda30b (Task 1.1) → feat(phase-1.2): add supabase pgvector schema, hnsw index, rls and matching rpcs`
 
 ---
 
@@ -49,7 +49,7 @@
     - Khởi tạo Git nếu chưa có (`git init`).
   - **Git Checkpoint:** `git add . ; git commit -m "chore(phase-1.1): init monorepo web app, route skeletons and root gitignore"`
 
-- [ ] **Task 1.2 — Thiết kế Database Schema, Vector Index HNSW, RLS & RPC Functions (`supabase/schema.sql`)**
+- [x] **Task 1.2 — Thiết kế Database Schema, Vector Index HNSW, RLS & RPC Functions (`supabase/schema.sql`)**
   - **Context/Skill cần đọc:** `.agents/skills/supabase-pgvector/SKILL.md`, `SPEC.md` (mục Database Schema).
   - **Scope Lock (Tạo/Sửa):**
     - `supabase/schema.sql`
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 1.1`
-- **Task kế tiếp cần làm:** `Task 1.2`
-- **Lưu ý / Rủi ro đang mở:** *(Chưa có — `apps/web` dùng Next.js 16.4.6 + Turbopack với `cacheComponents: true` và `partialPrefetching: true`)*
+- **Task hoàn thành gần nhất:** `Task 1.2 (supabase/schema.sql + supabase/seed.sql)`
+- **Task kế tiếp cần làm:** `Task 1.3 (Supabase SSR clients + shared types + .env.example)`
+- **Lưu ý / Rủi ro đang mở:** `Người dùng cần chạy supabase/schema.sql và supabase/seed.sql trên Supabase SQL Editor trước khi test kết nối thật ở Task 1.3.`
