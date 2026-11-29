@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Phase 5 (Task 5.1 → 5.3) → Sẵn sàng Phase 6 (Task 6.1)`
-> **Tiến độ tổng thể:** `16 / 18 Atomic Tasks` (88.9%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 5.3)
-> **Last Stable Git Commit:** `23209b2 (Task 5.2) → feat(phase-5.3): add experimental analytics dashboard and csv export for thesis evaluation`
+> **Trạng thái hiện tại:** `Đang triển khai Phase 6 (Xong Task 6.1 → Sẵn sàng Task 6.2 cuối cùng)`
+> **Tiến độ tổng thể:** `17 / 18 Atomic Tasks` (94.4%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 6.1)
+> **Last Stable Git Commit:** `bacea24 (Task 5.3) → chore(phase-6.1): add docker compose local setup and hybrid cloud deployment guide`
 
 ---
 
@@ -275,7 +275,7 @@
 
 ## PHASE 6: HYBRID DEPLOYMENT, BENCHMARK ĐỒ ÁN & PRODUCTION AUDIT
 
-- [ ] **Task 6.1 — Đóng gói Docker Compose Local + Cloudflare Tunnel HTTPS & Chuẩn bị Deploy Vercel**
+- [x] **Task 6.1 — Đóng gói Docker Compose Local + Cloudflare Tunnel HTTPS & Chuẩn bị Deploy Vercel**
   - **Context/Skill cần đọc:** `AGENTS.md`, `SPEC.md` (mục Hybrid Deployment).
   - **Scope Lock (Tạo/Sửa):**
     - `services/ai-engine/docker-compose.yml` (mount thư mục `./weights` chỉ đọc, cấu hình restart policy `unless-stopped`, healthcheck `GET /health`, giới hạn RAM hợp lý cho PC cá nhân)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 5.3 (AnalyticsDashboard với 4 KPI thực nghiệm, biểu đồ CSS/SVG, Top nhóm hay bị sửa & Xuất CSV Đồ án)`
-- **Task kế tiếp cần làm:** `Task 6.1 (Docker Compose Local AI + Cloudflare Tunnel HTTPS & Hướng dẫn Deploy Vercel)`
-- **Lưu ý / Rủi ro đang mở:** `Toàn bộ Phase 1–5 (Database, AI Engine, Proxy APIs, PWA /scan /pos /catalog & Admin Studio) đã hoàn tất; Phase 6 tập trung triển khai & benchmark.`
+- **Task hoàn thành gần nhất:** `Task 6.1 (services/ai-engine/docker-compose.yml, apps/web/vercel.json & docs/DEPLOYMENT.md)`
+- **Task kế tiếp cần làm:** `Task 6.2 (Script benchmark_accuracy.py 30 nhóm linh kiện & Full System Security/UX Audit)`
+- **Lưu ý / Rủi ro đang mở:** `Task 6.1 đã kiểm chứng docker compose config và npm run build (webpack) xanh 100%; còn 1 task cuối cùng (Task 6.2).`

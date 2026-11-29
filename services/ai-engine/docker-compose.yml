@@ -1,0 +1,56 @@
+services:
+  ai-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scanproduct-ai-engine
+    ports:
+      # Bind only to host loopback; external access must flow via Cloudflare Tunnel + X-AI-API-Key.
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      APP_VERSION: ${APP_VERSION:-0.1.0}
+      AI_ENGINE_API_KEY: ${AI_ENGINE_API_KEY:-dev_scanproduct_secret_2026}
+      DINOV2_MODEL_PATH: ${DINOV2_MODEL_PATH:-weights/dinov2_vits14.onnx}
+      FASTSAM_MODEL_PATH: ${FASTSAM_MODEL_PATH:-weights/fastsam_s.onnx}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-384}
+      LAPLACIAN_BLUR_THRESHOLD: ${LAPLACIAN_BLUR_THRESHOLD:-80.0}
+      GLARE_WARNING_THRESHOLD: ${GLARE_WARNING_THRESHOLD:-0.08}
+      ENABLE_CLAHE: ${ENABLE_CLAHE:-true}
+      ARUCO_DICT_NAME: ${ARUCO_DICT_NAME:-DICT_4X4_50}
+    volumes:
+      - ./weights:/app/weights:ro
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    mem_limit: 4g
+    # Optional NVIDIA GPU passthrough (uncomment on Linux/WSL2 host with NVIDIA Container Toolkit):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: scanproduct-cloudflared
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    depends_on:
+      ai-engine:
+        condition: service_healthy
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:-}
