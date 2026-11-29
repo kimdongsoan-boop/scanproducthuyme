@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Task 1.2 → Sẵn sàng Task 1.3`
-> **Tiến độ tổng thể:** `2 / 18 Atomic Tasks` (11.1%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 1.2)
-> **Last Stable Git Commit:** `5dda30b (Task 1.1) → feat(phase-1.2): add supabase pgvector schema, hnsw index, rls and matching rpcs`
+> **Trạng thái hiện tại:** `Hoàn thành Phase 1 (Task 1.1 → 1.3) → Sẵn sàng Phase 2 (Task 2.1)`
+> **Tiến độ tổng thể:** `3 / 18 Atomic Tasks` (16.7%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 1.3)
+> **Last Stable Git Commit:** `74ebc3f (Task 1.2) → feat(phase-1.3): setup supabase ssr clients, shared ai/db types and env templates`
 
 ---
 
@@ -71,7 +71,7 @@
   - **Verify:** Kiểm tra cú pháp SQL sạch, không dùng kiểu `VECTOR(768)` hay hàm deprecated; người dùng chạy thử trên Supabase SQL Editor đạt `Success`.
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-1.2): add supabase pgvector schema, hnsw index, rls and matching rpcs"`
 
-- [ ] **Task 1.3 — Bộ 3 Supabase Clients (`@supabase/ssr`), Shared TypeScript Contracts & `.env.example`**
+- [x] **Task 1.3 — Bộ 3 Supabase Clients (`@supabase/ssr`), Shared TypeScript Contracts & `.env.example`**
   - **Context/Skill cần đọc:** `.agents/skills/supabase-pgvector/SKILL.md`, `SPEC.md` (mục Strict API Contracts).
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/package.json` (cài `@supabase/supabase-js`, `@supabase/ssr`, `zod`, `lucide-react`, `clsx`, `tailwind-merge`)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 1.2 (supabase/schema.sql + supabase/seed.sql)`
-- **Task kế tiếp cần làm:** `Task 1.3 (Supabase SSR clients + shared types + .env.example)`
-- **Lưu ý / Rủi ro đang mở:** `Người dùng cần chạy supabase/schema.sql và supabase/seed.sql trên Supabase SQL Editor trước khi test kết nối thật ở Task 1.3.`
+- **Task hoàn thành gần nhất:** `Task 1.3 (Supabase SSR clients, shared database & AI contracts, .env.example)`
+- **Task kế tiếp cần làm:** `Task 2.1 (FastAPI stateless AI Engine scaffold, Pydantic schemas, X-AI-API-Key & Dockerfile)`
+- **Lưu ý / Rủi ro đang mở:** `Người dùng cần copy apps/web/.env.example thành apps/web/.env.local và điền Supabase URL/Keys (cùng AI_ENGINE_URL / AI_ENGINE_API_KEY khi tới Phase 2–3).`
