@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Phase 1 (Task 1.1 → 1.3) → Sẵn sàng Phase 2 (Task 2.1)`
-> **Tiến độ tổng thể:** `3 / 18 Atomic Tasks` (16.7%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 1.3)
-> **Last Stable Git Commit:** `74ebc3f (Task 1.2) → feat(phase-1.3): setup supabase ssr clients, shared ai/db types and env templates`
+> **Trạng thái hiện tại:** `Hoàn thành Task 2.1 → Sẵn sàng Task 2.2`
+> **Tiến độ tổng thể:** `4 / 18 Atomic Tasks` (22.2%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 2.1)
+> **Last Stable Git Commit:** `1bac857 (Task 1.3) → feat(phase-2.1): scaffold stateless fastapi ai-engine with auth, schemas and dockerfile`
 
 ---
 
@@ -91,7 +91,7 @@
 
 ## PHASE 2: STATELESS AI INFERENCE SERVICE (`services/ai-engine`)
 
-- [ ] **Task 2.1 — Khung FastAPI Stateless, Pydantic Schemas, `X-AI-API-Key` Auth & Dockerfile**
+- [x] **Task 2.1 — Khung FastAPI Stateless, Pydantic Schemas, `X-AI-API-Key` Auth & Dockerfile**
   - **Context/Skill cần đọc:** `.agents/skills/cv-aruco-pipeline/SKILL.md`, `SPEC.md` (mục AI Engine Contracts).
   - **Scope Lock (Tạo/Sửa):**
     - `services/ai-engine/requirements.txt` (`fastapi`, `uvicorn[standard]`, `python-multipart`, `pydantic`, `pydantic-settings`, `opencv-python-headless`, `numpy`, `onnxruntime`, `pillow`, `pytest`, `httpx`)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 1.3 (Supabase SSR clients, shared database & AI contracts, .env.example)`
-- **Task kế tiếp cần làm:** `Task 2.1 (FastAPI stateless AI Engine scaffold, Pydantic schemas, X-AI-API-Key & Dockerfile)`
-- **Lưu ý / Rủi ro đang mở:** `Người dùng cần copy apps/web/.env.example thành apps/web/.env.local và điền Supabase URL/Keys (cùng AI_ENGINE_URL / AI_ENGINE_API_KEY khi tới Phase 2–3).`
+- **Task hoàn thành gần nhất:** `Task 2.1 (services/ai-engine FastAPI stateless, schemas, X-AI-API-Key, Dockerfile, test_health.py)`
+- **Task kế tiếp cần làm:** `Task 2.2 (Singleton ONNX Runtime DINOv2-384 + FastSAM-s, CLAHE & Laplacian check)`
+- **Lưu ý / Rủi ro đang mở:** `Chưa tải model weights (.onnx) — sẽ thực hiện ở Task 2.2.`
