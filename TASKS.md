@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Đang triển khai Phase 4 (Xong Task 4.1 → Sẵn sàng Task 4.2)`
-> **Tiến độ tổng thể:** `11 / 18 Atomic Tasks` (61.1%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 4.1)
-> **Last Stable Git Commit:** `4016453 (Task 3.3) → feat(phase-4.1): setup pwa manifest, zustand pos store, canvas image compressor and mobile app shell`
+> **Trạng thái hiện tại:** `Đang triển khai Phase 4 (Xong Task 4.2 → Sẵn sàng Task 4.3)`
+> **Tiến độ tổng thể:** `12 / 18 Atomic Tasks` (66.7%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 4.2)
+> **Last Stable Git Commit:** `f7d9fb3 (Task 4.1) → feat(phase-4.2): build /scan camera viewport for single multiview and aruco table scan with result sheet`
 
 ---
 
@@ -209,7 +209,7 @@
   - **Verify:** `cd apps/web && npm run build` đạt `Exit code 0` (xác nhận Service Worker biên dịch không lỗi).
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-4.1): setup pwa manifest, zustand pos store, canvas image compressor and mobile app shell"`
 
-- [ ] **Task 4.2 — Màn hình `/scan` (Quét đơn đa góc + Quét bàn ArUco + Result Bottom Sheet)**
+- [x] **Task 4.2 — Màn hình `/scan` (Quét đơn đa góc + Quét bàn ArUco + Result Bottom Sheet)**
   - **Context/Skill cần đọc:** `.agents/skills/pwa-camera-pos/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/src/components/scan/CameraViewport.tsx` (`getUserMedia` ưu tiên camera sau `facingMode: "environment"`, gắn `playsInline` + `muted` chuẩn iOS Safari, cleanup `stream.getTracks().forEach(t => t.stop())` khi unmount/đổi tab; khung ngắm tâm + nhắc khoảng cách *"Giữ máy cách linh kiện 15–20 cm"* cho Quét đơn; khung 4 góc ArUco + nhắc *"Gạt tách rời từng món"* cho Quét bàn; nút chọn ảnh từ thư viện `<input type="file" accept="image/*" multiple />` phục vụ test/demo Đồ án)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 4.1 (Industrial Design System, Zustand POS Store, Canvas Compressor, AppShell & Serwist PWA)`
-- **Task kế tiếp cần làm:** `Task 4.2 (Màn hình /scan — CameraViewport, MultiViewTray & ScanResultSheet)`
-- **Lưu ý / Rủi ro đang mở:** `Chú ý scripts.build dùng next build --webpack để @serwist/next sinh public/sw.js; public/sw.js* đã được chặn trong .gitignore và eslint.config.mjs.`
+- **Task hoàn thành gần nhất:** `Task 4.2 (/scan — CameraViewport, MultiViewTray, ScanResultSheet, Single Multiview & Multi-Table ArUco)`
+- **Task kế tiếp cần làm:** `Task 4.3 (Màn hình /pos với VisualVerificationStrip & Sửa 1 chạm + /catalog Fallback)`
+- **Lưu ý / Rủi ro đang mở:** `CameraViewport hỗ trợ tái sử dụng cho Task 5.2 Onboarding (mode="onboarding"); nhớ giữ playsInline/muted/track.stop().`
