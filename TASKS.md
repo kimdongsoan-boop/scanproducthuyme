@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Task 3.2 → Sẵn sàng Task 3.3`
-> **Tiến độ tổng thể:** `9 / 18 Atomic Tasks` (50.0%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 3.2)
-> **Last Stable Git Commit:** `67a33c7 (Task 3.1) → feat(phase-3.2): add public catalog api and admin crud/analytics endpoints with zod validation`
+> **Trạng thái hiện tại:** `Hoàn thành Phase 3 (Task 3.1 → 3.3) → Sẵn sàng Phase 4 (Task 4.1)`
+> **Tiến độ tổng thể:** `10 / 18 Atomic Tasks` (55.6%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 3.3)
+> **Last Stable Git Commit:** `faddef3 (Task 3.2) → feat(phase-3.3): implement single multiview voting, multi-table pos grouping and scan log feedback apis`
 
 ---
 
@@ -182,7 +182,7 @@
   - **Verify:** `cd apps/web && npm run build` đạt `Exit code 0`.
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-3.2): add public catalog api and admin crud/analytics endpoints with zod validation"`
 
-- [ ] **Task 3.3 — Core Scan APIs: `/api/scan/single`, `/api/scan/multi` & `/api/scan/logs/[id]`**
+- [x] **Task 3.3 — Core Scan APIs: `/api/scan/single`, `/api/scan/multi` & `/api/scan/logs/[id]`**
   - **Context/Skill cần đọc:** `.agents/skills/ai-proxy-gateway/SKILL.md`, `.agents/skills/supabase-pgvector/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/src/lib/ai/voting.ts` (thuật toán **Multi-frame Voting** thuần TypeScript: gộp điểm Cosine Similarity từ 1–4 góc chụp + thưởng nhẹ khi nhiều góc cùng bầu chọn 1 `family_id`, sắp xếp lấy Top 3 và đánh dấu `below_threshold: true` nếu điểm Top 1 `< 0.72`)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 3.2 (lib/validation/catalog.ts, GET /api/catalog, 7 Admin CRUD & Analytics APIs)`
-- **Task kế tiếp cần làm:** `Task 3.3 (Core Scan APIs: /api/scan/single, /api/scan/multi, /api/scan/logs/[id], voting.ts, pos-grouper.ts)`
-- **Lưu ý / Rủi ro đang mở:** `toErrorNextResponse tích hợp unstable_rethrow(error) của Next.js 16; tất cả 8 route /api/admin/* đã khóa bằng requireAdmin().`
+- **Task hoàn thành gần nhất:** `Task 3.3 (voting.ts, pos-grouper.ts, scan-logger.ts, /api/scan/single, /api/scan/multi, /api/scan/logs/[id])`
+- **Task kế tiếp cần làm:** `Task 4.1 (PWA Design System, Zustand POS Store, Canvas Compressor & Serwist PWA)`
+- **Lưu ý / Rủi ro đang mở:** `Toàn bộ API Backend + Proxy Gateway (Phase 1–3) đã hoàn tất; Task 4.1 sẽ cài thêm zustand, @serwist/next, serwist.`

@@ -96,6 +96,8 @@ export interface AiAnalyzeTableResponse {
 }
 
 // ── Next.js BFF Gateway <-> PWA Client Contracts ──
+export type ConfidenceLevel = "high" | "medium" | "low";
+
 export interface ProductVariantOption {
   variant_id: string;
   sku_code: string;
@@ -117,6 +119,8 @@ export interface ScanFamilyCandidate {
   measure_type: MeasureType;
   similarity_score: number;
   matched_angles_count: number;
+  voting_frames?: number;
+  confidence_level?: ConfidenceLevel;
   variants: ProductVariantOption[];
 }
 
@@ -127,8 +131,13 @@ export interface SingleScanApiResponse {
   latency_ms: number;
   frames_accepted: number;
   frames_rejected: number;
+  accepted_frames: number;
+  rejected_frames: number;
   below_threshold: boolean;
+  threshold_used: number;
+  confidence_level: ConfidenceLevel;
   results: ScanFamilyCandidate[];
+  candidates: ScanFamilyCandidate[];
   message?: string;
 }
 
@@ -139,6 +148,9 @@ export interface TableDetectionMatched {
   length_mm: number | null;
   width_mm: number | null;
   matched: boolean;
+  below_threshold: boolean;
+  confidence_level: ConfidenceLevel;
+  dimension_error_mm: number | null;
   selected_family: ScanFamilyCandidate | null;
   selected_variant: ProductVariantOption | null;
   alternatives: ScanFamilyCandidate[];
@@ -149,14 +161,22 @@ export interface TablePosGroupedItem {
   family_id: string;
   family_name: string;
   thumbnail_url: string | null;
-  variant_id: string;
+  variant_id: string | null;
   variant_label: string;
   unit: string;
   unit_price: number;
   quantity: number;
   subtotal: number;
+  line_total: number;
   det_ids: number[];
+  measured_mm: {
+    length_mm: number | null;
+    width_mm: number | null;
+  };
   similarity_score: number;
+  confidence_score: number;
+  confidence_level: ConfidenceLevel;
+  needs_review: boolean;
   variants: ProductVariantOption[];
   alternatives: ScanFamilyCandidate[];
 }
@@ -169,6 +189,8 @@ export interface MultiScanApiResponse {
   aruco_detected: boolean;
   aruco_markers_found: number;
   pixel_per_mm: number | null;
+  threshold_used: number;
+  unmatched_count: number;
   warped_image_base64: string;
   detections: TableDetectionMatched[];
   pos_items: TablePosGroupedItem[];
