@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 import {
   AI_OFFLINE_MESSAGE,
@@ -216,6 +217,8 @@ export function toErrorNextResponse(
       { status: error.status }
     );
   }
+
+  unstable_rethrow(error);
 
   const message =
     error instanceof Error ? error.message : "Unexpected internal server error.";

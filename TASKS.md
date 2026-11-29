@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Task 3.1 → Sẵn sàng Task 3.2`
-> **Tiến độ tổng thể:** `8 / 18 Atomic Tasks` (44.4%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 3.1)
-> **Last Stable Git Commit:** `a0e410c (Task 2.4) → feat(phase-3.1): build secure ai proxy client with 8s timeout and admin onboarding embed route`
+> **Trạng thái hiện tại:** `Hoàn thành Task 3.2 → Sẵn sàng Task 3.3`
+> **Tiến độ tổng thể:** `9 / 18 Atomic Tasks` (50.0%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 3.2)
+> **Last Stable Git Commit:** `67a33c7 (Task 3.1) → feat(phase-3.2): add public catalog api and admin crud/analytics endpoints with zod validation`
 
 ---
 
@@ -166,7 +166,7 @@
   - **Verify:** `cd apps/web && npm run build` đạt `Exit code 0`; xác nhận `AI_ENGINE_API_KEY` và `SUPABASE_SERVICE_ROLE_KEY` không có tiền tố `NEXT_PUBLIC_`.
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-3.1): build secure ai proxy client with 8s timeout and admin onboarding embed route"`
 
-- [ ] **Task 3.2 — Bộ CRUD APIs Quản trị Danh mục, Nhóm sản phẩm, Biến thể & Vector mẫu**
+- [x] **Task 3.2 — Bộ CRUD APIs Quản trị Danh mục, Nhóm sản phẩm, Biến thể & Vector mẫu**
   - **Context/Skill cần đọc:** `.agents/skills/supabase-pgvector/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/src/app/api/catalog/route.ts` (Public `GET`: tìm kiếm theo tên/SKU, lọc `category_id`, trả về `product_families` active kèm dải giá min/max và danh sách `product_variants` active)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 3.1 (lib/ai/proxy.ts, lib/auth/admin-guard.ts, /api/health/ai, /api/admin/onboarding/embed)`
-- **Task kế tiếp cần làm:** `Task 3.2 (Public /api/catalog & Admin CRUD /api/admin/* + /api/admin/analytics)`
-- **Lưu ý / Rủi ro đang mở:** `Đã đồng bộ ai.ts (length_mm/width_mm nullable, models_detail, error message) khớp 1:1 với services/ai-engine/app/schemas.py.`
+- **Task hoàn thành gần nhất:** `Task 3.2 (lib/validation/catalog.ts, GET /api/catalog, 7 Admin CRUD & Analytics APIs)`
+- **Task kế tiếp cần làm:** `Task 3.3 (Core Scan APIs: /api/scan/single, /api/scan/multi, /api/scan/logs/[id], voting.ts, pos-grouper.ts)`
+- **Lưu ý / Rủi ro đang mở:** `toErrorNextResponse tích hợp unstable_rethrow(error) của Next.js 16; tất cả 8 route /api/admin/* đã khóa bằng requireAdmin().`
