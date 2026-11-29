@@ -1,15 +1,26 @@
+import { Suspense } from "react";
+import { CatalogView } from "@/components/catalog/CatalogView";
+
+function CatalogLoadingFallback() {
+  return (
+    <div className="mx-auto w-full max-w-5xl space-y-4 px-3 py-4 sm:px-5">
+      <div className="h-12 w-full animate-pulse rounded-2xl bg-slate-200" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, idx) => (
+          <div
+            key={idx}
+            className="h-28 animate-pulse rounded-2xl border border-slate-200 bg-white"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function CatalogPage() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center gap-3 px-6 py-12">
-      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-        ScanProduct MVP
-      </p>
-      <h1 className="text-2xl font-bold text-zinc-900">
-        Tra Cứu Danh Mục (/catalog)
-      </h1>
-      <p className="text-sm text-zinc-600">
-        Khung trang tìm kiếm thủ công theo từ khóa &amp; danh mục — sẽ triển khai ở Phase 4.
-      </p>
-    </main>
+    <Suspense fallback={<CatalogLoadingFallback />}>
+      <CatalogView />
+    </Suspense>
   );
 }

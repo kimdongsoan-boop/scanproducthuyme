@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Đang triển khai Phase 4 (Xong Task 4.2 → Sẵn sàng Task 4.3)`
-> **Tiến độ tổng thể:** `12 / 18 Atomic Tasks` (66.7%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 4.2)
-> **Last Stable Git Commit:** `f7d9fb3 (Task 4.1) → feat(phase-4.2): build /scan camera viewport for single multiview and aruco table scan with result sheet`
+> **Trạng thái hiện tại:** `Hoàn thành Phase 4 (Task 4.1 → 4.3) → Sẵn sàng Phase 5 (Task 5.1)`
+> **Tiến độ tổng thể:** `13 / 18 Atomic Tasks` (72.2%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 4.3)
+> **Last Stable Git Commit:** `18d051b (Task 4.2) → feat(phase-4.3): build /pos with visual verification strip, 1-tap correction and /catalog fallback`
 
 ---
 
@@ -219,7 +219,7 @@
   - **Verify:** `cd apps/web && npm run build` đạt `Exit code 0`; kiểm tra bằng mắt trên Mobile Viewport (375px–430px) không tràn ngang, nút chụp dễ bấm bằng ngón cái.
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-4.2): build /scan camera viewport for single multiview and aruco table scan with result sheet"`
 
-- [ ] **Task 4.3 — Màn hình `/pos` (Visual Verification & Sửa 1 chạm) & `/catalog` (Tra cứu thủ công + Fallback)**
+- [x] **Task 4.3 — Màn hình `/pos` (Visual Verification & Sửa 1 chạm) & `/catalog` (Tra cứu thủ công + Fallback)**
   - **Context/Skill cần đọc:** `.agents/skills/pwa-camera-pos/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/src/components/pos/VisualVerificationStrip.tsx` (hiển thị ảnh mặt bàn `warpedTableImage` có vẽ overlay khung bao + nhãn số thứ tự `#1, #2...` bằng SVG chuẩn tọa độ normalized; chạm vào số trên ảnh sẽ highlight đúng dòng POS tương ứng để nhân viên đối chiếu trong 1 giây)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 4.2 (/scan — CameraViewport, MultiViewTray, ScanResultSheet, Single Multiview & Multi-Table ArUco)`
-- **Task kế tiếp cần làm:** `Task 4.3 (Màn hình /pos với VisualVerificationStrip & Sửa 1 chạm + /catalog Fallback)`
-- **Lưu ý / Rủi ro đang mở:** `CameraViewport hỗ trợ tái sử dụng cho Task 5.2 Onboarding (mode="onboarding"); nhớ giữ playsInline/muted/track.stop().`
+- **Task hoàn thành gần nhất:** `Task 4.3 (/pos với VisualVerificationStrip, Sửa 1 chạm Top-2/3 + /catalog Fallback & VariantPickerModal)`
+- **Task kế tiếp cần làm:** `Task 5.1 (Xác thực Admin middleware.ts, /admin/login & /admin/products)`
+- **Lưu ý / Rủi ro đang mở:** `Toàn bộ Phase 4 (PWA Camera /scan, /pos, /catalog) đã hoàn tất; Phase 5 cần kiểm tra middleware auth với @supabase/ssr.`
