@@ -1,15 +1,18 @@
+import { Suspense } from "react";
+import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
+
+function LoginFallback() {
+  return (
+    <div className="flex min-h-dvh items-center justify-center bg-slate-100 px-4">
+      <div className="h-96 w-full max-w-md animate-pulse rounded-3xl bg-white p-8 shadow-md" />
+    </div>
+  );
+}
+
 export default function AdminLoginPage() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center gap-3 px-6 py-12">
-      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-        ScanProduct Admin
-      </p>
-      <h1 className="text-2xl font-bold text-zinc-900">
-        Đăng Nhập Quản Trị (/admin/login)
-      </h1>
-      <p className="text-sm text-zinc-600">
-        Khung trang đăng nhập Email/Mật khẩu bằng Supabase Auth — sẽ triển khai ở Phase 5.
-      </p>
-    </main>
+    <Suspense fallback={<LoginFallback />}>
+      <AdminLoginForm />
+    </Suspense>
   );
 }

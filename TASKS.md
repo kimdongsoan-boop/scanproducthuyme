@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Phase 4 (Task 4.1 → 4.3) → Sẵn sàng Phase 5 (Task 5.1)`
-> **Tiến độ tổng thể:** `13 / 18 Atomic Tasks` (72.2%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 4.3)
-> **Last Stable Git Commit:** `18d051b (Task 4.2) → feat(phase-4.3): build /pos with visual verification strip, 1-tap correction and /catalog fallback`
+> **Trạng thái hiện tại:** `Đang triển khai Phase 5 (Xong Task 5.1 → Sẵn sàng Task 5.2)`
+> **Tiến độ tổng thể:** `14 / 18 Atomic Tasks` (77.8%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 5.1)
+> **Last Stable Git Commit:** `549382c (Task 4.3) → feat(phase-5.1): add admin auth middleware, login page and product/variant inline management`
 
 ---
 
@@ -234,7 +234,7 @@
 
 ## PHASE 5: ADMIN STUDIO & ĐỒ ÁN ANALYTICS
 
-- [ ] **Task 5.1 — Xác thực Admin (`middleware.ts`, `/admin/login`) & Quản lý sản phẩm (`/admin/products`)**
+- [x] **Task 5.1 — Xác thực Admin (`proxy.ts`, `/admin/login`) & Quản lý sản phẩm (`/admin/products`)**
   - **Context/Skill cần đọc:** `.agents/skills/supabase-pgvector/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/src/middleware.ts` (refresh Supabase session và chặn mọi truy cập chưa đăng nhập Admin vào `/admin/*`, trừ `/admin/login`)
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 4.3 (/pos với VisualVerificationStrip, Sửa 1 chạm Top-2/3 + /catalog Fallback & VariantPickerModal)`
-- **Task kế tiếp cần làm:** `Task 5.1 (Xác thực Admin middleware.ts, /admin/login & /admin/products)`
-- **Lưu ý / Rủi ro đang mở:** `Toàn bộ Phase 4 (PWA Camera /scan, /pos, /catalog) đã hoàn tất; Phase 5 cần kiểm tra middleware auth với @supabase/ssr.`
+- **Task hoàn thành gần nhất:** `Task 5.1 (src/proxy.ts, require-admin-page.ts, AdminNav, /admin/login, /admin/products & VariantInlineTable)`
+- **Task kế tiếp cần làm:** `Task 5.2 (Studio Nạp Mẫu AI 4 bước tại /admin/(protected)/onboarding/page.tsx)`
+- **Lưu ý / Rủi ro đang mở:** `Admin routes được gom trong route group admin/(protected)/ dùng Next 16 src/proxy.ts + <Suspense> requireAdminPage(); Task 5.2 cần sửa trong admin/(protected)/onboarding/page.tsx.`
