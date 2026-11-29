@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Task 2.3 → Sẵn sàng Task 2.4`
-> **Tiến độ tổng thể:** `6 / 18 Atomic Tasks` (33.3%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 2.3)
-> **Last Stable Git Commit:** `989dbed (Task 2.2) → feat(phase-2.3): implement single multiview embedding and admin sample extraction endpoints`
+> **Trạng thái hiện tại:** `Hoàn thành Phase 2 (Task 2.1 → 2.4) → Sẵn sàng Phase 3 (Task 3.1)`
+> **Tiến độ tổng thể:** `7 / 18 Atomic Tasks` (38.9%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 2.4)
+> **Last Stable Git Commit:** `73a4468 (Task 2.3) → feat(phase-2.4): implement aruco homography mm-measurement pipeline and multi-item table endpoint`
 
 ---
 
@@ -132,7 +132,7 @@
   - **Verify:** `pytest services/ai-engine/tests/test_single_onboarding.py` pass 100%; đồng bộ kiểm tra schema khớp `apps/web/src/types/ai.ts`.
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-2.3): implement single multiview embedding and admin sample extraction endpoints"`
 
-- [ ] **Task 2.4 — Pipeline Quét bàn ArUco Homography, Đo kích thước mm & `POST /ai/v1/analyze-table`**
+- [x] **Task 2.4 — Pipeline Quét bàn ArUco Homography, Đo kích thước mm & `POST /ai/v1/analyze-table`**
   - **Context/Skill cần đọc:** `.agents/skills/cv-aruco-pipeline/SKILL.md`, `SPEC.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `services/ai-engine/app/vision/table_pipeline.py`
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 2.3 (POST /ai/v1/embed-single & POST /ai/v1/extract-sample + test_single_onboarding.py)`
-- **Task kế tiếp cần làm:** `Task 2.4 (Pipeline Quét bàn ArUco Homography, đo kích thước mm & POST /ai/v1/analyze-table)`
-- **Lưu ý / Rủi ro đang mở:** `Các lỗi input ảnh sai/rác trả error_code="VALIDATION_ERROR" (details.reason="INVALID_IMAGE") để khớp 1:1 với apps/web/src/types/ai.ts.`
+- **Task hoàn thành gần nhất:** `Task 2.4 (table_pipeline.py, POST /ai/v1/analyze-table, generate_aruco_mat.py, test_table_pipeline.py)`
+- **Task kế tiếp cần làm:** `Task 3.1 (AI Proxy Gateway Core & POST /api/admin/onboarding/embed)`
+- **Lưu ý / Rủi ro đang mở:** `TableDetectionItem.length_mm/width_mm hỗ trợ null khi use_aruco=false; cần đồng bộ length_mm/width_mm: number | null trong apps/web/src/types/ai.ts ở Phase 3.`

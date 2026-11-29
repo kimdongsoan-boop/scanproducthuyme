@@ -87,8 +87,8 @@ class TableDetectionItem(BaseModel):
     det_id: int
     bbox_norm: BoundingBoxNorm
     rotated_box_norm: RotatedBoxNorm
-    length_mm: float
-    width_mm: float
+    length_mm: float | None = None
+    width_mm: float | None = None
     embedding: list[float] = Field(min_length=384, max_length=384)
 
 

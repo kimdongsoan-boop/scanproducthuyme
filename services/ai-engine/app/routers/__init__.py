@@ -1,3 +1,3 @@
-from app.routers import onboarding, single
+from app.routers import onboarding, single, table
 
-__all__ = ["onboarding", "single"]
+__all__ = ["onboarding", "single", "table"]

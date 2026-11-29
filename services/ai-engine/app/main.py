@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import get_settings
-from app.routers import onboarding, single
+from app.routers import onboarding, single, table
 from app.schemas import (
     AiErrorCode,
     AiErrorDetail,
@@ -18,6 +18,7 @@ from app.schemas import (
 from app.security import ApiError, verify_api_key
 from app.vision.embedder import ModelNotLoadedError
 from app.vision.registry import VisionRegistry
+from app.vision.table_pipeline import ArucoNotFoundError
 
 
 def _error_response(
@@ -78,6 +79,22 @@ async def model_not_loaded_handler(
     )
 
 
+@app.exception_handler(ArucoNotFoundError)
+async def aruco_not_found_handler(
+    _request: Request, exc: ArucoNotFoundError
+) -> JSONResponse:
+    return _error_response(
+        status_code=422,
+        error_code="ARUCO_NOT_FOUND",
+        message=str(exc),
+        details={
+            "markers_required": 4,
+            "markers_found": len(exc.detected_marker_ids),
+            "detected_marker_ids": exc.detected_marker_ids,
+        },
+    )
+
+
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(
     _request: Request, exc: StarletteHTTPException
@@ -131,6 +148,7 @@ async def unhandled_exception_handler(
 
 app.include_router(single.router)
 app.include_router(onboarding.router)
+app.include_router(table.router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["Health"])
