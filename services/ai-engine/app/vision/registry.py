@@ -1,6 +1,8 @@
 import logging
 from pathlib import Path
 
+from fastapi import Request
+
 from app.config import Settings
 from app.vision.embedder import DinoV2Embedder, ModelNotLoadedError
 from app.vision.segmenter import FastSamSegmenter
@@ -80,3 +82,13 @@ class VisionRegistry:
         if self._segmenter is None:
             self._segmenter = FastSamSegmenter(model_path=None)
         return self._segmenter
+
+
+def get_vision_registry(request: Request) -> VisionRegistry:
+    """Retrieve the startup VisionRegistry singleton from FastAPI app.state."""
+    registry: VisionRegistry | None = getattr(
+        request.app.state, "vision_registry", None
+    )
+    if registry is None:
+        raise ModelNotLoadedError("VisionRegistry is not initialized.")
+    return registry

@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Hoàn thành Task 2.2 → Sẵn sàng Task 2.3`
-> **Tiến độ tổng thể:** `5 / 18 Atomic Tasks` (27.8%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 2.2)
-> **Last Stable Git Commit:** `f749dd7 (Task 2.1) → feat(phase-2.2): add onnx dinov2-384 embedder, fastsam segmenter, clahe and laplacian check`
+> **Trạng thái hiện tại:** `Hoàn thành Task 2.3 → Sẵn sàng Task 2.4`
+> **Tiến độ tổng thể:** `6 / 18 Atomic Tasks` (33.3%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 2.3)
+> **Last Stable Git Commit:** `989dbed (Task 2.2) → feat(phase-2.3): implement single multiview embedding and admin sample extraction endpoints`
 
 ---
 
@@ -119,7 +119,7 @@
   - **Verify:** `pytest services/ai-engine/tests/test_vision_core.py` pass 100% (xác nhận Laplacian phát hiện ảnh mờ vs ảnh nét, CLAHE không làm vỡ kênh màu, output embedder đúng shape `(384,)` và chuẩn L2 `~1.0`).
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-2.2): add onnx dinov2-384 embedder, fastsam segmenter, clahe and laplacian check"`
 
-- [ ] **Task 2.3 — API Quét đơn đa góc (`POST /ai/v1/embed-single`) & Nạp mẫu (`POST /ai/v1/extract-sample`)**
+- [x] **Task 2.3 — API Quét đơn đa góc (`POST /ai/v1/embed-single`) & Nạp mẫu (`POST /ai/v1/extract-sample`)**
   - **Context/Skill cần đọc:** `.agents/skills/cv-aruco-pipeline/SKILL.md`, `SPEC.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `services/ai-engine/app/routers/single.py`
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 2.2 (app/vision/preprocess, embedder, segmenter, registry + scripts/export_models.py + test_vision_core.py)`
-- **Task kế tiếp cần làm:** `Task 2.3 (POST /ai/v1/embed-single & POST /ai/v1/extract-sample)`
-- **Lưu ý / Rủi ro đang mở:** `Để xuất model DINOv2 ONNX thật khi cần test E2E, cài scripts/requirements-export.txt ở env tách biệt và chạy scripts/export_models.py --model dinov2.`
+- **Task hoàn thành gần nhất:** `Task 2.3 (POST /ai/v1/embed-single & POST /ai/v1/extract-sample + test_single_onboarding.py)`
+- **Task kế tiếp cần làm:** `Task 2.4 (Pipeline Quét bàn ArUco Homography, đo kích thước mm & POST /ai/v1/analyze-table)`
+- **Lưu ý / Rủi ro đang mở:** `Các lỗi input ảnh sai/rác trả error_code="VALIDATION_ERROR" (details.reason="INVALID_IMAGE") để khớp 1:1 với apps/web/src/types/ai.ts.`

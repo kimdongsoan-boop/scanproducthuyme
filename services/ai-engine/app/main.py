@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import get_settings
+from app.routers import onboarding, single
 from app.schemas import (
     AiErrorCode,
     AiErrorDetail,
@@ -106,6 +107,16 @@ async def validation_exception_handler(
     )
 
 
+@app.exception_handler(ValueError)
+async def value_error_handler(_request: Request, exc: ValueError) -> JSONResponse:
+    return _error_response(
+        status_code=400,
+        error_code="VALIDATION_ERROR",
+        message=str(exc),
+        details={"reason": "INVALID_IMAGE"} if "INVALID_IMAGE" in str(exc) else None,
+    )
+
+
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(
     _request: Request, exc: Exception
@@ -116,6 +127,10 @@ async def unhandled_exception_handler(
         message="Unexpected internal server error.",
         details={"type": type(exc).__name__},
     )
+
+
+app.include_router(single.router)
+app.include_router(onboarding.router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["Health"])

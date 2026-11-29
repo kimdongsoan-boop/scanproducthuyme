@@ -9,6 +9,7 @@ class Settings(BaseSettings):
 
     AI_ENGINE_API_KEY: str = "dev_scanproduct_secret_2026"
     LAPLACIAN_BLUR_THRESHOLD: float = 80.0
+    GLARE_WARNING_THRESHOLD: float = 0.08
     DINOV2_MODEL_PATH: str = "weights/dinov2_vits14.onnx"
     FASTSAM_MODEL_PATH: str = "weights/fastsam_s.onnx"
     ENABLE_CLAHE: bool = True
