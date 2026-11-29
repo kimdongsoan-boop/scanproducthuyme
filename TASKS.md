@@ -1,9 +1,9 @@
 # TASKS.md — MASTER EXECUTION ROADMAP & STATE LEDGER (`scanproduct`)
 
-> **Trạng thái hiện tại:** `Đang triển khai Phase 5 (Xong Task 5.1 → Sẵn sàng Task 5.2)`
-> **Tiến độ tổng thể:** `14 / 18 Atomic Tasks` (77.8%)
-> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 5.1)
-> **Last Stable Git Commit:** `549382c (Task 4.3) → feat(phase-5.1): add admin auth middleware, login page and product/variant inline management`
+> **Trạng thái hiện tại:** `Đang triển khai Phase 5 (Xong Task 5.2 → Sẵn sàng Task 5.3)`
+> **Tiến độ tổng thể:** `15 / 18 Atomic Tasks` (83.3%)
+> **Cập nhật lần cuối:** 2026-11-29 (Hoàn thành Task 5.2)
+> **Last Stable Git Commit:** `7ded5e9 (Task 5.1) → feat(phase-5.2): build 4-step zero-retraining ai onboarding studio`
 
 ---
 
@@ -246,7 +246,7 @@
   - **Verify:** `cd apps/web && npm run build` đạt `Exit code 0`; xác nhận vào `/admin/products` khi chưa đăng nhập sẽ redirect về `/admin/login`.
   - **Git Checkpoint:** `git add . ; git commit -m "feat(phase-5.1): add admin auth middleware, login page and product/variant inline management"`
 
-- [ ] **Task 5.2 — Studio Nạp Mẫu AI Không Cần Retrain (`/admin/onboarding`)**
+- [x] **Task 5.2 — Studio Nạp Mẫu AI Không Cần Retrain (`/admin/onboarding`)**
   - **Context/Skill cần đọc:** `.agents/skills/pwa-camera-pos/SKILL.md`, `.agents/skills/ai-proxy-gateway/SKILL.md`.
   - **Scope Lock (Tạo/Sửa):**
     - `apps/web/src/components/admin/OnboardingStepper.tsx` (Stepper 4 bước mượt mà trên cả điện thoại lẫn máy tính):
@@ -302,6 +302,6 @@
 ## NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION HANDOVER LOG)
 
 > *Sau mỗi phiên chat dài hoặc khi sắp chạm hạn mức Quota, AI sẽ cập nhật 3 dòng ngắn dưới đây trước khi bạn mở phiên mới:*
-- **Task hoàn thành gần nhất:** `Task 5.1 (src/proxy.ts, require-admin-page.ts, AdminNav, /admin/login, /admin/products & VariantInlineTable)`
-- **Task kế tiếp cần làm:** `Task 5.2 (Studio Nạp Mẫu AI 4 bước tại /admin/(protected)/onboarding/page.tsx)`
-- **Lưu ý / Rủi ro đang mở:** `Admin routes được gom trong route group admin/(protected)/ dùng Next 16 src/proxy.ts + <Suspense> requireAdminPage(); Task 5.2 cần sửa trong admin/(protected)/onboarding/page.tsx.`
+- **Task hoàn thành gần nhất:** `Task 5.2 (OnboardingStepper 4 bước Zero-Retraining & /admin/(protected)/onboarding/page.tsx)`
+- **Task kế tiếp cần làm:** `Task 5.3 (Dashboard Thống Kê Thực Nghiệm Đồ Án tại /admin/(protected)/analytics/page.tsx)`
+- **Lưu ý / Rủi ro đang mở:** `OnboardingStepper tái sử dụng CameraViewport (mode="onboarding") và hỗ trợ chế độ bổ sung góc qua ?family_id=<uuid>.`
