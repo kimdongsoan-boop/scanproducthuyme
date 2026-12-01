@@ -40,7 +40,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0f172a",
+  themeColor: "#0b0c0e",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="vi"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-slate-50 text-slate-900">
+      <body className="min-h-dvh overflow-x-clip bg-slate-50 text-slate-900">
         <AppShell>{children}</AppShell>
       </body>
     </html>
