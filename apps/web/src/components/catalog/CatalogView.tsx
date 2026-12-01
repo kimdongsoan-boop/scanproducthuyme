@@ -149,12 +149,12 @@ export function CatalogView() {
   const showOfflineBanner = offlineParam || aiDetectedOffline;
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-4 px-3 py-3 sm:px-5 sm:py-5">
+    <div className="mx-auto w-full max-w-5xl space-y-3.5 px-3 py-3 sm:px-5 sm:py-5">
       {/* AI Offline Fallback Banner */}
       {showOfflineBanner ? (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-300 bg-orange-50 p-3.5 text-orange-950 shadow-xs"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-300 bg-orange-50 p-3.5 text-orange-950"
         >
           <div className="flex min-w-0 flex-1 items-start gap-2.5">
             <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
@@ -165,7 +165,7 @@ export function CatalogView() {
           </div>
           <Link
             href="/scan"
-            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl bg-orange-600 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-orange-500"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-orange-600 px-3.5 py-2 text-xs font-bold text-white transition-transform hover:bg-orange-500 active:scale-95"
           >
             <Camera className="h-4 w-4" />
             <span>Thử quét lại</span>
@@ -173,32 +173,33 @@ export function CatalogView() {
         </div>
       ) : null}
 
-      {/* Page Title & Search Bar */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h1 className="text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
-              Tra cứu danh mục linh kiện
-            </h1>
-            <p className="text-xs text-slate-600 tabular-nums">
-              Tìm theo tên nhóm, kích thước (M8x30, 6204...) hoặc mã SKU
-            </p>
-          </div>
-
-          <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 tabular-nums">
-            {families.length} nhóm
-          </span>
+      {/* Page Title */}
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <h1 className="text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
+            Tra cứu danh mục linh kiện
+          </h1>
+          <p className="text-xs text-slate-600">
+            Tìm theo tên, cỡ mm (M8x30, 6204) hoặc mã SKU
+          </p>
         </div>
 
+        <span className="shrink-0 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 tabular-nums">
+          {families.length} nhóm
+        </span>
+      </div>
+
+      {/* Sticky Top Search + 1-Row Horizontal Category Bar */}
+      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-3 space-y-2.5 border-b border-slate-200 bg-slate-50/95 px-3 pt-1.5 pb-2.5 backdrop-blur-md sm:-mx-5 sm:px-5">
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="search"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Nhập tên linh kiện, cỡ mm hoặc SKU (VD: M8x30, 6204)..."
+            placeholder="Tìm linh kiện, cỡ mm hoặc SKU (M8x30, 6204)..."
             aria-label="Tìm kiếm linh kiện"
-            className="min-h-[48px] w-full rounded-2xl border border-slate-300 bg-white py-2.5 pr-11 pl-10 text-sm text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
+            className="min-h-[48px] w-full rounded-2xl border border-slate-300 bg-white py-2.5 pr-12 pl-10 text-base text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none md:text-sm"
           />
           {searchInput ? (
             <button
@@ -208,18 +209,18 @@ export function CatalogView() {
                 setDebouncedQuery("");
               }}
               aria-label="Xóa từ khóa tìm kiếm"
-              className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-800"
+              className="absolute top-1/2 right-1 flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-xl text-slate-500 transition-transform hover:bg-slate-100 hover:text-slate-900 active:scale-95"
             >
               <X className="h-4 w-4" />
             </button>
           ) : null}
         </div>
 
-        {/* Category Filter Chips (Horizontal Scroll) */}
+        {/* Single-Row Horizontal Category Filter Chips */}
         <div
           role="tablist"
           aria-label="Lọc theo danh mục"
-          className="flex gap-2 overflow-x-auto pb-1"
+          className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar"
         >
           <button
             type="button"
@@ -227,7 +228,7 @@ export function CatalogView() {
             aria-selected={selectedCategoryId === ""}
             onClick={() => setSelectedCategoryId("")}
             className={cn(
-              "inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors",
+              "inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center rounded-full border px-4 py-1.5 text-xs font-bold transition-transform active:scale-95",
               selectedCategoryId === ""
                 ? "border-slate-900 bg-slate-900 text-amber-400"
                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
@@ -246,7 +247,7 @@ export function CatalogView() {
                 aria-selected={isActive}
                 onClick={() => setSelectedCategoryId(cat.id)}
                 className={cn(
-                  "inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors",
+                  "inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center rounded-full border px-4 py-1.5 text-xs font-bold transition-transform active:scale-95",
                   isActive
                     ? "border-slate-900 bg-slate-900 text-amber-400"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
@@ -259,7 +260,7 @@ export function CatalogView() {
         </div>
       </div>
 
-      {/* Content Area: Error / Skeleton / Empty / Product Grid */}
+      {/* Content Area: Error / Skeleton / Empty / 2-Column Mobile Grid */}
       {errorMessage ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center">
           <AlertCircle className="h-8 w-8 text-rose-600" />
@@ -267,24 +268,24 @@ export function CatalogView() {
           <button
             type="button"
             onClick={handleRetry}
-            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-500"
+            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-transform hover:bg-rose-500 active:scale-95"
           >
             <RefreshCw className="h-4 w-4" />
             <span>Thử tải lại</span>
           </button>
         </div>
       ) : isLoading ? (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-3.5"
+              className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white"
             >
-              <div className="h-20 w-20 shrink-0 animate-pulse rounded-xl bg-slate-200" />
-              <div className="flex-1 space-y-2 py-1">
-                <div className="h-3.5 w-20 animate-pulse rounded bg-slate-200" />
+              <div className="aspect-square w-full animate-pulse bg-slate-200" />
+              <div className="space-y-2 p-2.5 sm:p-3.5">
+                <div className="h-3 w-16 animate-pulse rounded bg-slate-200" />
                 <div className="h-4 w-full animate-pulse rounded bg-slate-200" />
-                <div className="h-4 w-24 animate-pulse rounded bg-slate-200" />
+                <div className="h-4 w-20 animate-pulse rounded bg-slate-200" />
               </div>
             </div>
           ))}
@@ -306,22 +307,22 @@ export function CatalogView() {
                 setDebouncedQuery("");
                 setSelectedCategoryId("");
               }}
-              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-900 hover:bg-slate-100"
+              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-900 transition-transform hover:bg-slate-100 active:scale-95"
             >
               Xem toàn bộ danh mục
             </button>
           ) : null}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
           {families.map((family) => (
             <button
               key={family.id}
               type="button"
               onClick={() => setActiveFamily(family)}
-              className="group flex min-h-[112px] w-full items-center gap-3.5 rounded-2xl border border-slate-200 bg-white p-3.5 text-left shadow-xs transition-all hover:border-amber-400 hover:shadow-sm active:scale-[0.99]"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left transition-transform hover:border-amber-400 active:scale-[0.98]"
             >
-              <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+              <div className="relative aspect-square w-full overflow-hidden border-b border-slate-100 bg-slate-100">
                 {family.thumbnail_url ? (
                   <Image
                     src={family.thumbnail_url}
@@ -331,25 +332,27 @@ export function CatalogView() {
                     className="object-cover transition-transform duration-200 group-hover:scale-105"
                   />
                 ) : (
-                  <Package className="h-7 w-7 text-slate-400" />
+                  <div className="flex h-full w-full items-center justify-center">
+                    <Package className="h-8 w-8 text-slate-400" />
+                  </div>
                 )}
+
+                <span className="absolute right-2 bottom-2 rounded-lg bg-[#0B0C0E]/80 px-2 py-0.5 text-[11px] font-bold text-white backdrop-blur-xs tabular-nums">
+                  {family.variant_count} cỡ
+                </span>
               </div>
 
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+              <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-3.5">
+                <div>
+                  <span className="block truncate text-[10px] font-bold uppercase tracking-wide text-slate-500">
                     {family.category_name}
                   </span>
-                  <span className="shrink-0 text-[11px] font-semibold text-slate-500 tabular-nums">
-                    {family.variant_count} cỡ
-                  </span>
+                  <h2 className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-slate-950 sm:text-base">
+                    {family.name}
+                  </h2>
                 </div>
 
-                <h2 className="line-clamp-2 text-sm font-bold leading-snug text-slate-900 sm:text-base">
-                  {family.name}
-                </h2>
-
-                <p className="text-sm font-extrabold text-emerald-700 tabular-nums">
+                <p className="mt-2 text-sm font-extrabold text-amber-700 tabular-nums sm:text-base">
                   {formatPriceRange(family)}
                 </p>
               </div>
@@ -358,7 +361,7 @@ export function CatalogView() {
         </div>
       )}
 
-      {/* Variant Picker Sheet / Modal */}
+      {/* Variant Picker Bottom Sheet / Modal */}
       <VariantPickerModal
         family={activeFamily}
         onClose={() => setActiveFamily(null)}

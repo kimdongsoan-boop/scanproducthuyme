@@ -151,7 +151,10 @@ function AiStatusBadge() {
 
   if (status === "offline") {
     return (
-      <Link href="/catalog" className="inline-flex min-h-[36px] items-center">
+      <Link
+        href="/catalog"
+        className="inline-flex min-h-[44px] items-center transition-transform active:scale-95"
+      >
         {badgeContent}
       </Link>
     );
@@ -262,9 +265,9 @@ function CashierShellChrome({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="Thanh điều hướng chính"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-safe md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
       >
-        <div className="mx-auto grid h-16 max-w-lg grid-cols-3 gap-1 px-2 py-1.5">
+        <div className="mx-auto grid h-16 max-w-lg grid-cols-3 gap-2 px-2 py-1.5">
           {CASHIER_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive =
@@ -276,7 +279,7 @@ function CashierShellChrome({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-xs font-semibold transition-colors",
+                  "relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-xs font-semibold transition-transform active:scale-95",
                   isActive
                     ? "bg-amber-500/15 text-amber-800"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"

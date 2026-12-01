@@ -187,14 +187,14 @@ export default function PosPage() {
         <div className="mt-6 grid w-full max-w-sm grid-cols-1 gap-3 sm:grid-cols-2">
           <Link
             href="/scan"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 text-sm font-bold text-slate-950 shadow-xs transition-colors hover:bg-amber-400"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3 text-sm font-bold text-slate-950 shadow-xs transition-transform hover:bg-amber-400 active:scale-95"
           >
             <Camera className="h-4 w-4" />
             <span>Quét linh kiện ngay</span>
           </Link>
           <Link
             href="/catalog"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 shadow-xs transition-colors hover:bg-slate-100"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 shadow-xs transition-transform hover:bg-slate-100 active:scale-95"
           >
             <PackageSearch className="h-4 w-4" />
             <span>Tra danh mục</span>
@@ -205,8 +205,8 @@ export default function PosPage() {
   }
 
   return (
-    <>
-      <div className="mx-auto w-full max-w-5xl space-y-4 px-3 py-3 pb-44 sm:px-5 sm:py-5 md:pb-28">
+    <div className="mx-auto flex min-h-[calc(100dvh-8.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-full max-w-5xl flex-col justify-between md:min-h-[calc(100dvh-5.5rem)]">
+      <div className="space-y-4 px-3 py-3 sm:px-5 sm:py-5">
         {/* Top Summary Header */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -222,7 +222,7 @@ export default function PosPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/catalog"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 transition-transform hover:bg-slate-100 active:scale-95"
             >
               <PackageSearch className="h-4 w-4 text-slate-500" />
               <span>Thêm từ danh mục</span>
@@ -234,7 +234,7 @@ export default function PosPage() {
                 setHighlightedDetId(null);
                 setCheckoutMessage(null);
               }}
-              className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 transition-transform hover:bg-rose-100 active:scale-95"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Xóa giỏ</span>
@@ -257,7 +257,7 @@ export default function PosPage() {
               </div>
 
               {/* Discount & Note Panel (Desktop Left) */}
-              <div className="hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:block">
+              <div className="hidden rounded-2xl border border-slate-200 bg-white p-4 lg:block">
                 <DiscountNoteFields
                   discount={safeDiscount}
                   note={safeNote}
@@ -270,11 +270,11 @@ export default function PosPage() {
             </div>
           ) : null}
 
-          {/* POS Items List */}
+          {/* POS Items List (Single bordered container with 1px dividers — no nested cards) */}
           <div
             ref={itemListContainerRef}
             className={cn(
-              "space-y-3",
+              "overflow-hidden rounded-2xl border border-slate-200 bg-white divide-y divide-slate-200",
               safeWarpedImage ? "lg:col-span-7" : "lg:col-span-8"
             )}
           >
@@ -301,7 +301,7 @@ export default function PosPage() {
           {/* Discount & Note Panel (Mobile always here; Desktop Right when no table image) */}
           <div
             className={cn(
-              "rounded-2xl border border-slate-200 bg-white p-4 shadow-xs",
+              "rounded-2xl border border-slate-200 bg-white p-4",
               safeWarpedImage
                 ? "lg:hidden"
                 : "lg:sticky lg:top-[4.5rem] lg:col-span-4 lg:self-start"
@@ -319,14 +319,14 @@ export default function PosPage() {
         </div>
       </div>
 
-      {/* Fixed Sticky Total Footer positioned cleanly above Mobile Bottom Nav */}
-      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-slate-200 bg-white/95 shadow-[0_-6px_20px_rgba(15,23,42,0.08)] backdrop-blur-md md:bottom-0">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-3 py-2.5 sm:px-5 sm:py-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs text-slate-600">
+      {/* Sticky Checkout Footer */}
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-slate-200 bg-white/95 px-3 pt-2.5 pb-3 shadow-[0_-6px_20px_rgba(15,23,42,0.08)] backdrop-blur-md sm:px-5 md:bottom-0 md:pt-3 md:pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-baseline justify-between gap-3 md:block">
+            <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
               <span>Tổng tiền tạm</span>
               {totals.discountApplied > 0 ? (
-                <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700 tabular-nums">
+                <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[11px] font-bold text-emerald-700 tabular-nums">
                   Giảm -{formatVnd(totals.discountApplied)}
                 </span>
               ) : null}
@@ -336,28 +336,28 @@ export default function PosPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 md:flex md:items-center">
             <Link
               href="/scan"
-              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-100"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-xs transition-transform hover:bg-amber-400 active:scale-95"
             >
-              <ScanLine className="h-4 w-4 text-amber-600" />
-              <span>Quét thêm</span>
+              <ScanLine className="h-4 w-4 shrink-0" />
+              <span>Quét thêm món</span>
             </Link>
 
             <button
               type="button"
               onClick={() => void handleCompleteOrder()}
               disabled={isSubmittingOrder}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-emerald-500 active:scale-[0.99] disabled:opacity-60"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-transform hover:bg-emerald-500 active:scale-95 disabled:opacity-60"
             >
-              <CheckCircle2 className="h-4 w-4" />
-              <span>{isSubmittingOrder ? "Đang chốt..." : "Xong / Đơn mới"}</span>
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <span>{isSubmittingOrder ? "Đang lưu..." : "Làm mới giỏ"}</span>
             </button>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -400,7 +400,7 @@ function DiscountNoteFields({
           value={discount > 0 ? String(discount) : ""}
           onChange={onDiscountChange}
           placeholder="0"
-          className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+          className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base font-bold text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
         />
         {discount > subtotal && subtotal > 0 ? (
           <p className="text-[11px] text-amber-700">
@@ -423,7 +423,7 @@ function DiscountNoteFields({
           value={note}
           onChange={(e) => onNoteChange(e.target.value)}
           placeholder="VD: Khách quen giảm lẻ..."
-          className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+          className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
         />
       </div>
     </div>
