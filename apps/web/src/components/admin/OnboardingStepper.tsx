@@ -809,13 +809,13 @@ export function OnboardingStepper() {
 
   const stepItems: ReadonlyArray<{ num: StepNumber; label: string }> = [
     { num: 1, label: "Thông tin nhóm" },
-    { num: 2, label: "Chụp 3–5 góc AI" },
-    { num: 3, label: "Bảng kích thước & giá" },
-    { num: 4, label: "Quét kiểm tra ngay" },
+    { num: 2, label: "Chụp 3–5 góc mẫu" },
+    { num: 3, label: "Biến thể & giá" },
+    { num: 4, label: "Quét kiểm tra" },
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* Top Title & Context Banner */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -834,7 +834,7 @@ export function OnboardingStepper() {
               ? `/admin/products/${targetFamilyId}`
               : "/admin/products"
           }
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 transition-transform hover:bg-slate-100 active:scale-95"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>
@@ -866,7 +866,7 @@ export function OnboardingStepper() {
                 <button
                   type="button"
                   onClick={() => setStep(4)}
-                  className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-slate-950 px-3 py-1 text-xs font-bold text-amber-400 hover:bg-slate-900"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-slate-950 px-3.5 py-1.5 text-xs font-bold text-amber-400 transition-transform hover:bg-slate-900 active:scale-95"
                 >
                   <span>Chuyển sang Quét thử</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -880,7 +880,7 @@ export function OnboardingStepper() {
       {/* Horizontal 4-Step Progress Bar */}
       <nav
         aria-label="Tiến trình 4 bước nạp mẫu"
-        className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+        className="grid grid-cols-2 gap-2 md:grid-cols-4"
       >
         {stepItems.map((item) => {
           const isCurrent = step === item.num;
@@ -892,7 +892,7 @@ export function OnboardingStepper() {
             <div
               key={item.num}
               className={cn(
-                "flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-xs font-bold transition-colors",
+                "flex min-h-[44px] items-center gap-2 rounded-2xl border px-3 py-2 text-xs font-bold transition-colors",
                 isCurrent
                   ? "border-amber-500 bg-slate-950 text-amber-400 shadow-xs"
                   : isCompleted
@@ -942,7 +942,7 @@ export function OnboardingStepper() {
           <button
             type="button"
             onClick={() => setBannerError(null)}
-            className="rounded-lg px-2 py-1 text-xs font-bold opacity-70 hover:opacity-100"
+            className="min-h-[44px] rounded-xl px-3 py-1 text-xs font-bold opacity-80 transition-transform hover:opacity-100 active:scale-95"
           >
             Đóng
           </button>
@@ -990,7 +990,7 @@ export function OnboardingStepper() {
                 disabled={isLoadingCategories}
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
               >
                 {categories.length === 0 ? (
                   <option value="">Đang tải danh mục...</option>
@@ -1015,7 +1015,7 @@ export function OnboardingStepper() {
                 id="onb-measure-type"
                 value={measureType}
                 onChange={(e) => setMeasureType(e.target.value as MeasureType)}
-                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
               >
                 {(Object.keys(MEASURE_TYPE_LABELS) as MeasureType[]).map(
                   (key) => (
@@ -1042,7 +1042,7 @@ export function OnboardingStepper() {
                 value={familyName}
                 onChange={(e) => setFamilyName(e.target.value)}
                 placeholder="VD: Bu-lông lục giác chìm Inox 304"
-                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base font-semibold text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
               />
             </div>
 
@@ -1060,15 +1060,15 @@ export function OnboardingStepper() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="VD: Thép không gỉ SUS304, bước ren tiêu chuẩn..."
-                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
               />
             </div>
           </div>
 
-          <div className="flex justify-end pt-2">
+          <div className="sticky bottom-0 z-20 -mx-4 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm md:static md:mx-0 md:flex md:justify-end md:border-t-0 md:bg-transparent md:p-0 md:pt-2">
             <button
               type="submit"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-xs hover:bg-amber-400"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-xs transition-transform hover:bg-amber-400 active:scale-95 md:w-auto"
             >
               <span>Tiếp tục: Chụp 3–5 góc AI</span>
               <ArrowRight className="h-4 w-4" />
@@ -1083,12 +1083,12 @@ export function OnboardingStepper() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {/* Left / Top: Angle selector + Shared CameraViewport */}
             <div className="space-y-3 lg:col-span-6">
-              <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs">
-                <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-600">
+              <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
+                <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-600 tabular-nums">
                   Chọn nhãn góc sắp chụp ({capturedSamples.length}/
                   {ONBOARDING_MAX_FRAMES})
                 </p>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-nowrap gap-2 overflow-x-auto pb-0.5 no-scrollbar md:flex-wrap md:overflow-visible">
                   {ANGLE_ORDER.map((tag) => {
                     const isSelected = selectedAngle === tag;
                     const alreadyHasTag = capturedSamples.some(
@@ -1101,7 +1101,7 @@ export function OnboardingStepper() {
                         onClick={() => setSelectedAngle(tag)}
                         disabled={isExtractingEmbed}
                         className={cn(
-                          "inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 py-1 text-xs font-bold transition-colors",
+                          "inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-transform active:scale-95",
                           isSelected
                             ? "border-amber-500 bg-slate-950 text-amber-400"
                             : alreadyHasTag
@@ -1139,7 +1139,7 @@ export function OnboardingStepper() {
                 />
 
                 {isExtractingEmbed ? (
-                  <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 rounded-2xl bg-slate-950/75 p-4 text-center text-white backdrop-blur-xs">
+                  <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 rounded-2xl bg-[#0B0C0E]/80 p-4 text-center text-white backdrop-blur-xs">
                     <Loader2 className="h-8 w-8 animate-spin text-amber-400" />
                     <p className="text-sm font-bold">
                       Đang trích xuất vector DINOv2-small (384 chiều)...
@@ -1149,11 +1149,11 @@ export function OnboardingStepper() {
               </div>
             </div>
 
-            {/* Right / Bottom: Captured Sample Cards */}
-            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-6">
+            {/* Right / Bottom: Captured Sample List (Flat rows inside single bordered container) */}
+            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 lg:col-span-6">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-bold text-slate-950">
+                  <h2 className="text-sm font-bold text-slate-950 tabular-nums">
                     Các góc đã trích xuất ({validSamples.length}/
                     {ONBOARDING_MIN_FRAMES} khuyến nghị)
                   </h2>
@@ -1196,7 +1196,7 @@ export function OnboardingStepper() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-2.5">
+                <div className="divide-y divide-slate-200 border-t border-slate-200">
                   {capturedSamples.map((sample) => {
                     const isThumb =
                       !isAppendMode &&
@@ -1215,14 +1215,13 @@ export function OnboardingStepper() {
                       <article
                         key={sample.id}
                         className={cn(
-                          "rounded-xl border p-2.5",
-                          sample.qualityWarnings.length > 0 || !hasVector
-                            ? "border-amber-300 bg-amber-50/50"
-                            : "border-slate-200 bg-slate-50"
+                          "py-3",
+                          (sample.qualityWarnings.length > 0 || !hasVector) &&
+                            "border-l-4 border-l-amber-500 pl-3"
                         )}
                       >
                         <div className="flex items-start gap-3">
-                          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
+                          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                             <Image
                               src={displaySrc}
                               alt={`Mẫu ${ANGLE_TAG_LABELS[sample.angleTag]}`}
@@ -1232,7 +1231,7 @@ export function OnboardingStepper() {
                             />
                           </div>
 
-                          <div className="min-w-0 flex-1 space-y-1">
+                          <div className="min-w-0 flex-1 space-y-1.5">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-amber-400">
                                 {ANGLE_TAG_LABELS[sample.angleTag]}
@@ -1262,23 +1261,21 @@ export function OnboardingStepper() {
                               </div>
                             ) : null}
 
-                            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                            <div className="flex flex-wrap items-center gap-2 pt-1">
                               {!isAppendMode && sample.sampleImageUrl ? (
                                 <button
                                   type="button"
                                   onClick={() => setThumbnailSampleId(sample.id)}
                                   className={cn(
-                                    "inline-flex min-h-[30px] items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold",
+                                    "inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold transition-transform active:scale-95",
                                     isThumb
                                       ? "border-amber-500 bg-amber-500 text-slate-950"
                                       : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
                                   )}
                                 >
-                                  <Star className="h-3 w-3" />
+                                  <Star className="h-3.5 w-3.5" />
                                   <span>
-                                    {isThumb
-                                      ? "Ảnh đại diện"
-                                      : "Đặt làm đại diện"}
+                                    {isThumb ? "Ảnh đại diện" : "Đặt đại diện"}
                                   </span>
                                 </button>
                               ) : null}
@@ -1286,20 +1283,20 @@ export function OnboardingStepper() {
                               <button
                                 type="button"
                                 onClick={() => void handleRetakeSample(sample)}
-                                className="inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
+                                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 transition-transform hover:bg-slate-100 active:scale-95"
                               >
-                                <RotateCcw className="h-3 w-3" />
-                                <span>Chụp lại góc này</span>
+                                <RotateCcw className="h-3.5 w-3.5" />
+                                <span>Chụp lại</span>
                               </button>
 
                               <button
                                 type="button"
                                 onClick={() => void handleRemoveSample(sample)}
                                 aria-label={`Xóa góc ${ANGLE_TAG_LABELS[sample.angleTag]}`}
-                                className="inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-700 hover:bg-rose-100"
+                                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 transition-transform hover:bg-rose-100 active:scale-95"
                               >
-                                <Trash2 className="h-3 w-3" />
-                                <span>Xóa góc</span>
+                                <Trash2 className="h-3.5 w-3.5" />
+                                <span>Xóa</span>
                               </button>
                             </div>
                           </div>
@@ -1312,40 +1309,42 @@ export function OnboardingStepper() {
             </div>
           </div>
 
-          {/* Step 2 Navigation Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs">
-            {!isAppendMode ? (
+          {/* Sticky Bottom Navigation Bar */}
+          <div className="sticky bottom-0 z-20 -mx-3 border-t border-slate-200 bg-white/95 px-3 pt-2.5 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm md:static md:mx-0 md:rounded-2xl md:border md:bg-white md:p-3.5 md:shadow-xs">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              {!isAppendMode ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStepError(null);
+                    setStep(1);
+                  }}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition-transform hover:bg-slate-100 active:scale-95"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Quay lại</span>
+                </button>
+              ) : (
+                <div className="text-xs text-slate-600">
+                  Mẫu chụp mới sẽ lưu thẳng vào nhóm{" "}
+                  <strong>{existingFamily?.name ?? familyName}</strong>.
+                </div>
+              )}
+
               <button
                 type="button"
-                onClick={() => {
-                  setStepError(null);
-                  setStep(1);
-                }}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+                onClick={handleStep2Continue}
+                disabled={validSamples.length === 0 || isExtractingEmbed}
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-xs transition-transform hover:bg-amber-400 active:scale-95 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 sm:flex-initial"
               >
-                <ArrowLeft className="h-4 w-4" />
-                <span>Quay lại Bước 1</span>
+                <span>
+                  {isAppendMode
+                    ? "Tiếp tục: Quét kiểm tra"
+                    : "Tiếp tục: Biến thể & giá"}
+                </span>
+                <ArrowRight className="h-4 w-4" />
               </button>
-            ) : (
-              <div className="text-xs text-slate-600">
-                Mẫu chụp mới sẽ lưu thẳng vào nhóm{" "}
-                <strong>{existingFamily?.name ?? familyName}</strong>.
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={handleStep2Continue}
-              disabled={validSamples.length === 0 || isExtractingEmbed}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-xs hover:bg-amber-400 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
-            >
-              <span>
-                {isAppendMode
-                  ? "Tiếp tục: Quét thử kiểm tra"
-                  : "Tiếp tục: Bảng kích thước & giá"}
-              </span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+            </div>
           </div>
         </div>
       ) : null}
@@ -1356,12 +1355,11 @@ export function OnboardingStepper() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-slate-950">
-                Bước 3: Nhập bảng biến thể kích thước &amp; giá bán
+                Bước 3: Nhập biến thể kích thước &amp; giá bán
               </h2>
               <p className="text-xs text-slate-600">
                 Nhóm: <strong>{familyName}</strong> • Kiểu đo chính:{" "}
-                <strong>{MEASURE_TYPE_LABELS[measureType]}</strong> • Đã sẵn
-                sàng{" "}
+                <strong>{MEASURE_TYPE_LABELS[measureType]}</strong> •{" "}
                 <strong className="tabular-nums">{validSamples.length}</strong>{" "}
                 góc AI.
               </p>
@@ -1372,31 +1370,28 @@ export function OnboardingStepper() {
               onClick={() =>
                 setVariantDrafts((prev) => [...prev, createEmptyVariantDraft()])
               }
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-900 hover:bg-slate-100"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-900 transition-transform hover:bg-slate-100 active:scale-95"
             >
               <Plus className="h-4 w-4" />
               <span>Thêm dòng</span>
             </button>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/50">
             {variantDrafts.map((row, idx) => (
-              <div
-                key={row.id}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-3"
-              >
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-slate-700 tabular-nums">
+              <div key={row.id} className="p-3 sm:p-3.5">
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-slate-800 tabular-nums">
                     Biến thể #{idx + 1}
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => handleDuplicateVariantRow(row.id)}
-                      className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition-transform hover:bg-slate-100 active:scale-95 md:min-h-[36px]"
                     >
-                      <Copy className="h-3 w-3" />
-                      <span>Nhân bản dòng</span>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>Nhân bản</span>
                     </button>
                     {variantDrafts.length > 1 ? (
                       <button
@@ -1407,16 +1402,16 @@ export function OnboardingStepper() {
                           )
                         }
                         aria-label={`Xóa dòng ${idx + 1}`}
-                        className="flex min-h-[32px] min-w-[32px] items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-700 transition-transform hover:bg-rose-100 active:scale-95 md:min-h-[36px] md:min-w-[36px]"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4" />
                       </button>
                     ) : null}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 md:grid-cols-12">
-                  <div className="md:col-span-2">
+                <div className="grid grid-cols-6 gap-2 md:grid-cols-12">
+                  <div className="col-span-3 md:col-span-2">
                     <label className="mb-0.5 block text-[10px] font-bold uppercase text-slate-500">
                       Mã SKU *
                     </label>
@@ -1434,11 +1429,11 @@ export function OnboardingStepper() {
                           )
                         )
                       }
-                      className="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono font-semibold text-slate-900 focus:border-amber-500 focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-base font-semibold text-slate-900 focus:border-amber-500 focus:outline-none md:min-h-[40px] md:text-xs"
                     />
                   </div>
 
-                  <div className="md:col-span-3">
+                  <div className="col-span-3 md:col-span-3">
                     <label className="mb-0.5 block text-[10px] font-bold uppercase text-slate-500">
                       Nhãn kích thước *
                     </label>
@@ -1456,11 +1451,11 @@ export function OnboardingStepper() {
                           )
                         )
                       }
-                      className="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-amber-500 focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-base font-bold text-slate-900 focus:border-amber-500 focus:outline-none md:min-h-[40px] md:text-xs"
                     />
                   </div>
 
-                  <div className="md:col-span-1">
+                  <div className="col-span-2 md:col-span-1">
                     <label
                       className={cn(
                         "mb-0.5 block text-[10px] font-bold uppercase",
@@ -1473,6 +1468,7 @@ export function OnboardingStepper() {
                     </label>
                     <input
                       type="number"
+                      inputMode="decimal"
                       step="0.1"
                       min={0}
                       placeholder="30"
@@ -1487,7 +1483,7 @@ export function OnboardingStepper() {
                         )
                       }
                       className={cn(
-                        "min-h-[40px] w-full rounded-lg border bg-white px-2 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none",
+                        "min-h-[44px] w-full rounded-xl border bg-white px-2 py-1.5 text-base tabular-nums focus:border-amber-500 focus:outline-none md:min-h-[40px] md:text-xs",
                         measureType === "length_width"
                           ? "border-amber-400"
                           : "border-slate-300"
@@ -1495,7 +1491,7 @@ export function OnboardingStepper() {
                     />
                   </div>
 
-                  <div className="md:col-span-1">
+                  <div className="col-span-2 md:col-span-1">
                     <label
                       className={cn(
                         "mb-0.5 block text-[10px] font-bold uppercase",
@@ -1508,6 +1504,7 @@ export function OnboardingStepper() {
                     </label>
                     <input
                       type="number"
+                      inputMode="decimal"
                       step="0.1"
                       min={0}
                       placeholder="13"
@@ -1522,7 +1519,7 @@ export function OnboardingStepper() {
                         )
                       }
                       className={cn(
-                        "min-h-[40px] w-full rounded-lg border bg-white px-2 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none",
+                        "min-h-[44px] w-full rounded-xl border bg-white px-2 py-1.5 text-base tabular-nums focus:border-amber-500 focus:outline-none md:min-h-[40px] md:text-xs",
                         measureType === "length_width"
                           ? "border-amber-400"
                           : "border-slate-300"
@@ -1530,7 +1527,7 @@ export function OnboardingStepper() {
                     />
                   </div>
 
-                  <div className="md:col-span-1">
+                  <div className="col-span-2 md:col-span-1">
                     <label
                       className={cn(
                         "mb-0.5 block text-[10px] font-bold uppercase",
@@ -1543,6 +1540,7 @@ export function OnboardingStepper() {
                     </label>
                     <input
                       type="number"
+                      inputMode="decimal"
                       step="0.1"
                       min={0}
                       placeholder="8"
@@ -1557,7 +1555,7 @@ export function OnboardingStepper() {
                         )
                       }
                       className={cn(
-                        "min-h-[40px] w-full rounded-lg border bg-white px-2 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none",
+                        "min-h-[44px] w-full rounded-xl border bg-white px-2 py-1.5 text-base tabular-nums focus:border-amber-500 focus:outline-none md:min-h-[40px] md:text-xs",
                         measureType === "diameter"
                           ? "border-amber-400"
                           : "border-slate-300"
@@ -1565,7 +1563,7 @@ export function OnboardingStepper() {
                     />
                   </div>
 
-                  <div className="md:col-span-2">
+                  <div className="col-span-2 md:col-span-2">
                     <label className="mb-0.5 block text-[10px] font-bold uppercase text-slate-500">
                       ĐVT
                     </label>
@@ -1579,16 +1577,17 @@ export function OnboardingStepper() {
                           )
                         )
                       }
-                      className="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-base text-slate-900 focus:border-amber-500 focus:outline-none md:min-h-[40px] md:text-xs"
                     />
                   </div>
 
-                  <div className="md:col-span-2">
+                  <div className="col-span-4 md:col-span-2">
                     <label className="mb-0.5 block text-[10px] font-bold uppercase text-slate-500">
                       Giá bán (VNĐ) *
                     </label>
                     <input
                       type="number"
+                      inputMode="numeric"
                       required
                       min={0}
                       step={500}
@@ -1603,7 +1602,7 @@ export function OnboardingStepper() {
                           )
                         )
                       }
-                      className="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-emerald-700 tabular-nums focus:border-amber-500 focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-base font-extrabold text-emerald-700 tabular-nums focus:border-amber-500 focus:outline-none md:min-h-[40px] md:text-xs"
                     />
                   </div>
                 </div>
@@ -1611,38 +1610,40 @@ export function OnboardingStepper() {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-            <button
-              type="button"
-              onClick={() => {
-                setStepError(null);
-                setStep(2);
-              }}
-              disabled={isSavingFamily}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Quay lại Bước 2</span>
-            </button>
+          <div className="sticky bottom-0 z-20 -mx-4 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm md:static md:mx-0 md:bg-transparent md:px-0 md:pt-4 md:pb-0">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="button"
+                onClick={() => {
+                  setStepError(null);
+                  setStep(2);
+                }}
+                disabled={isSavingFamily}
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition-transform hover:bg-slate-100 active:scale-95"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Quay lại</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => void handleSaveNewFamily()}
-              disabled={isSavingFamily}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs hover:bg-emerald-500 disabled:opacity-60"
-            >
-              {isSavingFamily ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Đang lưu nhóm &amp; vector AI...</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles className="h-4 w-4" />
-                  <span>Lưu nhóm &amp; Kích hoạt nhận diện AI</span>
-                </>
-              )}
-            </button>
+              <button
+                type="button"
+                onClick={() => void handleSaveNewFamily()}
+                disabled={isSavingFamily}
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-transform hover:bg-emerald-500 active:scale-95 disabled:opacity-60 sm:flex-initial"
+              >
+                {isSavingFamily ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Đang lưu nhóm &amp; vector AI...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="h-4 w-4" />
+                    <span>Lưu nhóm sản phẩm</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       ) : null}
@@ -1684,7 +1685,7 @@ export function OnboardingStepper() {
                 badgeText="Kiểm tra Top 1"
               />
               {isTestingScan ? (
-                <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 rounded-2xl bg-slate-950/75 p-4 text-center text-white backdrop-blur-xs">
+                <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 rounded-2xl bg-[#0B0C0E]/80 p-4 text-center text-white backdrop-blur-xs">
                   <Loader2 className="h-8 w-8 animate-spin text-amber-400" />
                   <p className="text-sm font-bold">
                     Đang đối chiếu với pgvector HNSW...
@@ -1742,7 +1743,7 @@ export function OnboardingStepper() {
                       <button
                         type="button"
                         onClick={() => setStep(2)}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition-transform hover:bg-amber-400 active:scale-95"
                       >
                         <RefreshCw className="h-3.5 w-3.5" />
                         <span>Quay lại Bước 2 bổ sung góc</span>
@@ -1787,33 +1788,38 @@ export function OnboardingStepper() {
           </div>
 
           {/* Final Actions Footer */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-            <button
-              type="button"
-              onClick={handleResetAll}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 sm:text-sm"
-            >
-              <Plus className="h-4 w-4" />
-              <span>Nạp nhóm sản phẩm khác</span>
-            </button>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {targetFamilyId ? (
-                <Link
-                  href={`/admin/products/${targetFamilyId}`}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-amber-400 hover:bg-slate-900 sm:text-sm"
-                >
-                  <Package className="h-4 w-4" />
-                  <span>Xem chi tiết nhóm vừa tạo</span>
-                </Link>
-              ) : null}
-
-              <Link
-                href="/admin/products"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100 sm:text-sm"
+          <div className="sticky bottom-0 z-20 -mx-3 border-t border-slate-200 bg-white/95 px-3 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm md:static md:mx-0 md:rounded-2xl md:border md:bg-white md:p-4 md:shadow-xs">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <button
+                type="button"
+                onClick={handleResetAll}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition-transform hover:bg-amber-400 active:scale-95 sm:text-sm"
               >
-                Về danh sách sản phẩm
-              </Link>
+                <Plus className="h-4 w-4" />
+                <span>Nạp nhóm sản phẩm khác</span>
+              </button>
+
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+                {targetFamilyId ? (
+                  <Link
+                    href={`/admin/products/${targetFamilyId}`}
+                    className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-slate-950 px-3.5 py-2 text-xs font-bold text-amber-400 transition-transform hover:bg-slate-900 active:scale-95 sm:text-sm"
+                  >
+                    <Package className="h-4 w-4 shrink-0" />
+                    <span className="truncate">Xem chi tiết</span>
+                  </Link>
+                ) : null}
+
+                <Link
+                  href="/admin/products"
+                  className={cn(
+                    "inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 transition-transform hover:bg-slate-100 active:scale-95 sm:text-sm",
+                    !targetFamilyId && "col-span-2"
+                  )}
+                >
+                  Về danh sách
+                </Link>
+              </div>
             </div>
           </div>
         </div>

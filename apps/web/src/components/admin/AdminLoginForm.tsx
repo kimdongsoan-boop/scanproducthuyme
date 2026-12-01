@@ -97,11 +97,11 @@ export function AdminLoginForm() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-slate-100 px-4 py-10">
+    <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-slate-100 px-4 py-8 pt-safe pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <div className="w-full max-w-md space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
         {/* Header Brand */}
         <div className="space-y-2 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-amber-400 shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#121418] text-amber-400 shadow-sm">
             <ShieldCheck className="h-6 w-6" />
           </div>
           <h1 className="text-xl font-extrabold tracking-tight text-slate-950">
@@ -142,7 +142,7 @@ export function AdminLoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@cuahang.vn"
-                className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pr-3 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pr-3 pl-10 text-base text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
               />
             </div>
           </div>
@@ -164,13 +164,13 @@ export function AdminLoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pr-11 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pr-12 pl-10 text-base text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-                className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-900"
+                className="absolute top-1/2 right-1 flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-xl text-slate-500 transition-transform hover:bg-slate-200 hover:text-slate-900 active:scale-95"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -184,7 +184,7 @@ export function AdminLoginForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-amber-400 shadow-xs transition-colors hover:bg-slate-900 disabled:opacity-60"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-bold text-amber-400 shadow-xs transition-transform hover:bg-slate-900 active:scale-95 disabled:opacity-60"
           >
             {isSubmitting ? (
               <>
@@ -200,7 +200,7 @@ export function AdminLoginForm() {
         <div className="border-t border-slate-200 pt-4 text-center">
           <Link
             href="/scan"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-slate-600 transition-transform hover:bg-slate-100 hover:text-slate-950 active:scale-95"
           >
             <ScanLine className="h-4 w-4 text-amber-600" />
             <span>Quay lại màn hình Quét AI (/scan)</span>

@@ -296,9 +296,9 @@ export function ProductsManager() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       {/* Page Header & Top Action Buttons */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
             Quản lý Nhóm &amp; Biến thể sản phẩm
@@ -308,25 +308,25 @@ export function ProductsManager() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <button
             type="button"
             onClick={() => {
               setCategoryFormError(null);
               setIsCategoryModalOpen(true);
             }}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 shadow-2xs transition-colors hover:bg-slate-100 sm:text-sm"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-2xs transition-transform hover:bg-slate-100 active:scale-95 sm:px-3.5 sm:text-sm"
           >
-            <FolderPlus className="h-4 w-4 text-slate-600" />
-            <span>+ Thêm danh mục</span>
+            <FolderPlus className="h-4 w-4 shrink-0 text-slate-600" />
+            <span className="truncate">+ Danh mục</span>
           </button>
 
           <Link
             href="/admin/onboarding"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-xs transition-colors hover:bg-amber-400 sm:text-sm"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-slate-950 shadow-xs transition-transform hover:bg-amber-400 active:scale-95 sm:px-4 sm:text-sm"
           >
-            <Camera className="h-4 w-4" />
-            <span>+ Nạp nhóm mới (Studio AI)</span>
+            <Camera className="h-4 w-4 shrink-0" />
+            <span className="truncate">+ Tạo nhóm mới</span>
           </Link>
         </div>
       </div>
@@ -334,14 +334,14 @@ export function ProductsManager() {
       {/* Filter Toolbar */}
       <div className="grid grid-cols-1 gap-2.5 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs md:grid-cols-12">
         <div className="relative md:col-span-5">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="search"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Tìm theo tên nhóm hoặc mô tả..."
             aria-label="Tìm kiếm nhóm sản phẩm"
-            className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pr-9 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+            className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pr-12 pl-10 text-base text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
           />
           {searchInput ? (
             <button
@@ -351,42 +351,44 @@ export function ProductsManager() {
                 setDebouncedQuery("");
               }}
               aria-label="Xóa từ khóa"
-              className="absolute top-1/2 right-1.5 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200 hover:text-slate-800"
+              className="absolute top-1/2 right-0.5 flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-xl text-slate-500 transition-transform hover:bg-slate-200 hover:text-slate-800 active:scale-95"
             >
               <X className="h-4 w-4" />
             </button>
           ) : null}
         </div>
 
-        <div className="md:col-span-4">
-          <select
-            value={selectedCategoryId}
-            onChange={(e) => setSelectedCategoryId(e.target.value)}
-            aria-label="Lọc theo danh mục"
-            className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none"
-          >
-            <option value="">Tất cả danh mục ({categories.length})</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <div className="grid grid-cols-2 gap-2.5 md:col-span-7 md:grid-cols-7">
+          <div className="md:col-span-4">
+            <select
+              value={selectedCategoryId}
+              onChange={(e) => setSelectedCategoryId(e.target.value)}
+              aria-label="Lọc theo danh mục"
+              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base font-medium text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
+            >
+              <option value="">Tất cả danh mục ({categories.length})</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="md:col-span-3">
-          <select
-            value={activeFilter}
-            onChange={(e) =>
-              setActiveFilter(e.target.value as ActiveFilterValue)
-            }
-            aria-label="Lọc theo trạng thái"
-            className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none"
-          >
-            <option value="all">Tất cả trạng thái</option>
-            <option value="true">Đang bán</option>
-            <option value="false">Đang ẩn</option>
-          </select>
+          <div className="md:col-span-3">
+            <select
+              value={activeFilter}
+              onChange={(e) =>
+                setActiveFilter(e.target.value as ActiveFilterValue)
+              }
+              aria-label="Lọc theo trạng thái"
+              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base font-medium text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
+            >
+              <option value="all">Tất cả trạng thái</option>
+              <option value="true">Đang bán</option>
+              <option value="false">Đang ẩn</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -566,11 +568,11 @@ export function ProductsManager() {
           </div>
 
           {/* Mobile Card List */}
-          <div className="space-y-3 md:hidden">
+          <div className="block space-y-2.5 md:hidden">
             {families.map((fam) => (
               <article
                 key={fam.id}
-                className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs"
+                className="rounded-2xl border border-slate-200 bg-white p-3.5"
               >
                 <div className="flex items-start gap-3">
                   <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
@@ -589,11 +591,11 @@ export function ProductsManager() {
 
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h2 className="text-sm font-bold text-slate-950">
+                      <div className="min-w-0">
+                        <h2 className="line-clamp-2 text-sm font-bold leading-snug text-slate-950">
                           {fam.name}
                         </h2>
-                        <p className="text-[11px] font-semibold text-slate-500">
+                        <p className="truncate text-[11px] font-semibold text-slate-500">
                           {fam.category_name} •{" "}
                           {MEASURE_TYPE_LABELS[fam.measure_type]}
                         </p>
@@ -612,26 +614,26 @@ export function ProductsManager() {
                       </span>
 
                       {fam.embedding_count === 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 font-bold text-amber-800">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 font-bold text-amber-800 tabular-nums">
                           <AlertTriangle className="h-3 w-3" />0 mẫu AI
                         </span>
                       ) : (
                         <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700 tabular-nums">
-                          {fam.embedding_count} mẫu AI
+                          {fam.embedding_count} vector AI
                         </span>
                       )}
 
-                      <span className="ml-auto font-extrabold text-emerald-700 tabular-nums">
+                      <span className="ml-auto font-extrabold text-amber-700 tabular-nums">
                         {formatPriceRange(fam.min_price, fam.max_price)}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3">
+                <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-2.5">
                   <Link
                     href={`/admin/products/${fam.id}`}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white hover:bg-slate-800"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition-transform hover:bg-slate-800 active:scale-95"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                     <span>Chi tiết / Sửa giá</span>
@@ -640,7 +642,7 @@ export function ProductsManager() {
                     type="button"
                     onClick={() => setPendingDeleteFamily(fam)}
                     aria-label={`Xóa ${fam.name}`}
-                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
+                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-700 transition-transform hover:bg-rose-100 active:scale-95"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -657,17 +659,17 @@ export function ProductsManager() {
           role="dialog"
           aria-modal="true"
           aria-label="Thêm danh mục sản phẩm mới"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-4"
         >
           <button
             type="button"
             aria-label="Đóng hộp thoại"
             onClick={() => setIsCategoryModalOpen(false)}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#0B0C0E]/70 backdrop-blur-[2px]"
           />
           <form
             onSubmit={(e) => void handleCreateCategory(e)}
-            className="relative z-10 w-full max-w-md space-y-4 rounded-3xl bg-white p-6 shadow-2xl"
+            className="animate-sheet-enter relative z-10 w-full max-w-md space-y-4 rounded-t-2xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl md:rounded-2xl md:p-6"
           >
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-slate-950">
@@ -677,7 +679,7 @@ export function ProductsManager() {
                 type="button"
                 onClick={() => setIsCategoryModalOpen(false)}
                 aria-label="Đóng"
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 transition-transform hover:bg-slate-100 active:scale-95"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -704,7 +706,7 @@ export function ProductsManager() {
                 value={newCategoryName}
                 onChange={(e) => setNewCategoryName(e.target.value)}
                 placeholder="VD: Long đền & Đai ốc"
-                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
               />
             </div>
 
@@ -718,10 +720,11 @@ export function ProductsManager() {
               <input
                 id="new-category-order"
                 type="number"
+                inputMode="numeric"
                 min={0}
                 value={newCategoryOrder}
                 onChange={(e) => setNewCategoryOrder(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 tabular-nums focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 tabular-nums focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
               />
             </div>
 
@@ -729,14 +732,14 @@ export function ProductsManager() {
               <button
                 type="button"
                 onClick={() => setIsCategoryModalOpen(false)}
-                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-transform hover:bg-slate-100 active:scale-95"
               >
                 Hủy
               </button>
               <button
                 type="submit"
                 disabled={isCreatingCategory}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-amber-400 hover:bg-slate-900 disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-bold text-amber-400 transition-transform hover:bg-slate-900 active:scale-95 disabled:opacity-50"
               >
                 {isCreatingCategory ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

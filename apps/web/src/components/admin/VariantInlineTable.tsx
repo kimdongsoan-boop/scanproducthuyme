@@ -258,7 +258,7 @@ function VariantInlineRow({
             value={draft.sku_code}
             onChange={(e) => updateField("sku_code", e.target.value)}
             aria-label="Mã SKU"
-            className="min-h-[38px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-mono font-semibold text-slate-900 focus:border-amber-500 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-mono text-base font-semibold text-slate-900 focus:border-amber-500 focus:outline-none lg:min-h-[38px] lg:text-xs"
           />
         </div>
 
@@ -271,7 +271,7 @@ function VariantInlineRow({
             value={draft.variant_label}
             onChange={(e) => updateField("variant_label", e.target.value)}
             aria-label="Nhãn kích thước"
-            className="min-h-[38px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-900 focus:border-amber-500 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-base font-bold text-slate-900 focus:border-amber-500 focus:outline-none lg:min-h-[38px] lg:text-xs"
           />
         </div>
 
@@ -281,13 +281,14 @@ function VariantInlineRow({
           </label>
           <input
             type="number"
+            inputMode="decimal"
             step="0.1"
             min={0}
             value={draft.length_mm}
             onChange={(e) => updateField("length_mm", e.target.value)}
             placeholder="Dài"
             aria-label="Chiều dài mm"
-            className="min-h-[38px] w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-base text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none lg:min-h-[38px] lg:text-xs"
           />
         </div>
 
@@ -297,13 +298,14 @@ function VariantInlineRow({
           </label>
           <input
             type="number"
+            inputMode="decimal"
             step="0.1"
             min={0}
             value={draft.width_mm}
             onChange={(e) => updateField("width_mm", e.target.value)}
             placeholder="Rộng"
             aria-label="Chiều rộng mm"
-            className="min-h-[38px] w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-base text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none lg:min-h-[38px] lg:text-xs"
           />
         </div>
 
@@ -313,13 +315,14 @@ function VariantInlineRow({
           </label>
           <input
             type="number"
+            inputMode="decimal"
             step="0.1"
             min={0}
             value={draft.diameter_mm}
             onChange={(e) => updateField("diameter_mm", e.target.value)}
             placeholder="Ø"
             aria-label="Đường kính mm"
-            className="min-h-[38px] w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-base text-slate-900 tabular-nums focus:border-amber-500 focus:outline-none lg:min-h-[38px] lg:text-xs"
           />
         </div>
 
@@ -332,7 +335,7 @@ function VariantInlineRow({
             value={draft.unit}
             onChange={(e) => updateField("unit", e.target.value)}
             aria-label="Đơn vị tính"
-            className="min-h-[38px] w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-base text-slate-900 focus:border-amber-500 focus:outline-none lg:min-h-[38px] lg:text-xs"
           />
         </div>
 
@@ -342,22 +345,23 @@ function VariantInlineRow({
           </label>
           <input
             type="number"
+            inputMode="numeric"
             min={0}
             step={500}
             value={draft.price}
             onChange={(e) => updateField("price", e.target.value)}
             aria-label="Giá bán VNĐ"
-            className="min-h-[38px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-extrabold text-emerald-700 tabular-nums focus:border-amber-500 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-base font-extrabold text-emerald-700 tabular-nums focus:border-amber-500 focus:outline-none lg:min-h-[38px] lg:text-xs"
           />
         </div>
 
-        <div className="col-span-1 flex items-center justify-end gap-1.5 lg:col-span-2">
+        <div className="col-span-2 flex items-center justify-end gap-2 lg:col-span-2">
           <button
             type="button"
             onClick={() => updateField("is_active", !draft.is_active)}
             title={draft.is_active ? "Đang bật bán" : "Đang ẩn"}
             className={cn(
-              "min-h-[38px] rounded-lg border px-2 py-1 text-[11px] font-bold",
+              "min-h-[44px] rounded-xl border px-3 py-1 text-xs font-bold transition-transform active:scale-95 lg:min-h-[38px] lg:px-2 lg:text-[11px]",
               draft.is_active
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                 : "border-slate-300 bg-slate-100 text-slate-500"
@@ -371,7 +375,7 @@ function VariantInlineRow({
             onClick={() => void handleSaveRow()}
             disabled={!isDirty || isSaving}
             className={cn(
-              "inline-flex min-h-[38px] items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors",
+              "inline-flex min-h-[44px] items-center gap-1 rounded-xl px-3 py-1 text-xs font-bold transition-transform active:scale-95 lg:min-h-[38px] lg:px-2.5",
               isDirty
                 ? "bg-amber-500 text-slate-950 hover:bg-amber-400"
                 : justSaved
@@ -390,19 +394,19 @@ function VariantInlineRow({
           </button>
 
           {confirmDelete ? (
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => void handleDeleteRow()}
                 disabled={isDeleting}
-                className="min-h-[38px] rounded-lg bg-rose-600 px-2 py-1 text-[11px] font-bold text-white hover:bg-rose-500"
+                className="min-h-[44px] rounded-xl bg-rose-600 px-3 py-1 text-xs font-bold text-white transition-transform hover:bg-rose-500 active:scale-95 lg:min-h-[38px]"
               >
                 {isDeleting ? "..." : "Xóa"}
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmDelete(false)}
-                className="min-h-[38px] rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700"
+                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 active:scale-95 lg:min-h-[38px]"
               >
                 Hủy
               </button>
@@ -412,9 +416,9 @@ function VariantInlineRow({
               type="button"
               onClick={() => setConfirmDelete(true)}
               aria-label={`Xóa biến thể ${variant.variant_label}`}
-              className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-700 transition-transform hover:bg-rose-100 active:scale-95 lg:min-h-[38px] lg:min-w-[38px]"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash2 className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
             </button>
           )}
         </div>
@@ -579,7 +583,7 @@ export function VariantInlineTable({
             onChange={(e) =>
               setNewDraft((d) => ({ ...d, sku_code: e.target.value }))
             }
-            className="col-span-1 min-h-[40px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-900 focus:border-amber-500 focus:outline-none lg:col-span-2"
+            className="col-span-1 min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-base text-slate-900 focus:border-amber-500 focus:outline-none lg:col-span-2 lg:min-h-[40px] lg:text-xs"
           />
           <input
             type="text"
@@ -589,10 +593,11 @@ export function VariantInlineTable({
             onChange={(e) =>
               setNewDraft((d) => ({ ...d, variant_label: e.target.value }))
             }
-            className="col-span-1 min-h-[40px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-amber-500 focus:outline-none lg:col-span-2"
+            className="col-span-1 min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-base text-slate-900 focus:border-amber-500 focus:outline-none lg:col-span-2 lg:min-h-[40px] lg:text-xs"
           />
           <input
             type="number"
+            inputMode="decimal"
             step="0.1"
             min={0}
             placeholder="Dài mm"
@@ -600,10 +605,11 @@ export function VariantInlineTable({
             onChange={(e) =>
               setNewDraft((d) => ({ ...d, length_mm: e.target.value }))
             }
-            className="col-span-1 min-h-[40px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none lg:col-span-1"
+            className="col-span-1 min-h-[44px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-base tabular-nums focus:border-amber-500 focus:outline-none lg:col-span-1 lg:min-h-[40px] lg:text-xs"
           />
           <input
             type="number"
+            inputMode="decimal"
             step="0.1"
             min={0}
             placeholder="Rộng mm"
@@ -611,10 +617,11 @@ export function VariantInlineTable({
             onChange={(e) =>
               setNewDraft((d) => ({ ...d, width_mm: e.target.value }))
             }
-            className="col-span-1 min-h-[40px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none lg:col-span-1"
+            className="col-span-1 min-h-[44px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-base tabular-nums focus:border-amber-500 focus:outline-none lg:col-span-1 lg:min-h-[40px] lg:text-xs"
           />
           <input
             type="number"
+            inputMode="decimal"
             step="0.1"
             min={0}
             placeholder="Ø mm"
@@ -622,7 +629,7 @@ export function VariantInlineTable({
             onChange={(e) =>
               setNewDraft((d) => ({ ...d, diameter_mm: e.target.value }))
             }
-            className="col-span-1 min-h-[40px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none lg:col-span-1"
+            className="col-span-1 min-h-[44px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-base tabular-nums focus:border-amber-500 focus:outline-none lg:col-span-1 lg:min-h-[40px] lg:text-xs"
           />
           <input
             type="text"
@@ -631,10 +638,11 @@ export function VariantInlineTable({
             onChange={(e) =>
               setNewDraft((d) => ({ ...d, unit: e.target.value }))
             }
-            className="col-span-1 min-h-[40px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs focus:border-amber-500 focus:outline-none lg:col-span-1"
+            className="col-span-1 min-h-[44px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-base focus:border-amber-500 focus:outline-none lg:col-span-1 lg:min-h-[40px] lg:text-xs"
           />
           <input
             type="number"
+            inputMode="numeric"
             required
             min={0}
             step={500}
@@ -643,12 +651,12 @@ export function VariantInlineTable({
             onChange={(e) =>
               setNewDraft((d) => ({ ...d, price: e.target.value }))
             }
-            className="col-span-1 min-h-[40px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums focus:border-amber-500 focus:outline-none lg:col-span-2"
+            className="col-span-1 min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-base font-bold tabular-nums focus:border-amber-500 focus:outline-none lg:col-span-2 lg:min-h-[40px] lg:text-xs"
           />
           <button
             type="submit"
             disabled={isCreating}
-            className="col-span-1 inline-flex min-h-[40px] items-center justify-center gap-1 rounded-lg bg-slate-950 px-3 py-1.5 text-xs font-bold text-amber-400 hover:bg-slate-900 disabled:opacity-50 lg:col-span-2"
+            className="col-span-1 inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-slate-950 px-3 py-1.5 text-xs font-bold text-amber-400 transition-transform hover:bg-slate-900 active:scale-95 disabled:opacity-50 lg:col-span-2 lg:min-h-[40px]"
           >
             {isCreating ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

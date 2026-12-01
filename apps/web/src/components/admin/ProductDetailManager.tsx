@@ -311,7 +311,7 @@ export function ProductDetailManager({ familyId }: { familyId: string }) {
               maxLength={200}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
             />
           </div>
 
@@ -326,7 +326,7 @@ export function ProductDetailManager({ familyId }: { familyId: string }) {
               id="family-category"
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -347,7 +347,7 @@ export function ProductDetailManager({ familyId }: { familyId: string }) {
               id="family-measure-type"
               value={measureType}
               onChange={(e) => setMeasureType(e.target.value as MeasureType)}
-              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
             >
               {(Object.keys(MEASURE_TYPE_LABELS) as MeasureType[]).map((key) => (
                 <option key={key} value={key}>
@@ -371,7 +371,7 @@ export function ProductDetailManager({ familyId }: { familyId: string }) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="VD: Thép không gỉ SUS304, ren tiêu chuẩn..."
-              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none md:text-sm"
             />
           </div>
         </div>
@@ -443,7 +443,7 @@ export function ProductDetailManager({ familyId }: { familyId: string }) {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-1 px-2.5 py-2">
+                <div className="flex items-center justify-between gap-1 px-2.5 py-1.5">
                   <span className="text-[11px] text-slate-500 tabular-nums">
                     {DATE_FORMATTER.format(new Date(emb.created_at))}
                   </span>
@@ -451,9 +451,9 @@ export function ProductDetailManager({ familyId }: { familyId: string }) {
                     type="button"
                     onClick={() => setPendingDeleteEmbedding(emb)}
                     aria-label={`Xóa mẫu ${ANGLE_TAG_LABELS[emb.angle_tag]}`}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg text-rose-600 hover:bg-rose-100"
+                    className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-rose-600 transition-transform hover:bg-rose-100 active:scale-95"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>

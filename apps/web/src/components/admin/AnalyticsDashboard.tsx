@@ -243,7 +243,7 @@ export function AnalyticsDashboard() {
                 type="button"
                 onClick={() => handleApplyPreset(preset.days)}
                 className={cn(
-                  "min-h-[36px] rounded-xl border px-3 py-1 text-xs font-bold transition-colors",
+                  "min-h-[44px] rounded-xl border px-3 py-1 text-xs font-bold transition-transform active:scale-95 md:min-h-[38px]",
                   activePreset === preset.id
                     ? "border-slate-900 bg-slate-900 text-amber-400"
                     : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
@@ -260,7 +260,7 @@ export function AnalyticsDashboard() {
               type="button"
               onClick={() => setReloadNonce((n) => n + 1)}
               disabled={isLoading || hasInvalidDateOrder}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 transition-transform hover:bg-slate-100 active:scale-95 disabled:opacity-50 md:min-h-[40px]"
             >
               <RefreshCw
                 className={cn("h-3.5 w-3.5", isLoading && "animate-spin")}
@@ -272,7 +272,7 @@ export function AnalyticsDashboard() {
               type="button"
               onClick={() => void handleExportCsv()}
               disabled={isExportingCsv || hasInvalidDateOrder}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-1.5 text-xs font-bold text-slate-950 shadow-xs transition-colors hover:bg-amber-400 disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-1.5 text-xs font-bold text-slate-950 shadow-xs transition-transform hover:bg-amber-400 active:scale-95 disabled:opacity-60 md:min-h-[40px]"
             >
               {isExportingCsv ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -289,8 +289,8 @@ export function AnalyticsDashboard() {
         </div>
 
         {/* Custom Date Inputs + Mode Segmented Filter */}
-        <div className="grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-3 md:grid-cols-12 md:items-end">
-          <div className="space-y-1 md:col-span-3">
+        <div className="grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-3 md:grid-cols-12 md:items-end">
+          <div className="col-span-1 space-y-1 md:col-span-3">
             <label
               htmlFor="analytics-from"
               className="block text-[11px] font-bold uppercase text-slate-500"
@@ -302,11 +302,11 @@ export function AnalyticsDashboard() {
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="min-h-[40px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-900 tabular-nums focus:border-amber-500 focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-base font-semibold text-slate-900 tabular-nums focus:border-amber-500 focus:bg-white focus:outline-none md:min-h-[40px] md:px-3 md:text-xs"
             />
           </div>
 
-          <div className="space-y-1 md:col-span-3">
+          <div className="col-span-1 space-y-1 md:col-span-3">
             <label
               htmlFor="analytics-to"
               className="block text-[11px] font-bold uppercase text-slate-500"
@@ -318,11 +318,11 @@ export function AnalyticsDashboard() {
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="min-h-[40px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-900 tabular-nums focus:border-amber-500 focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-base font-semibold text-slate-900 tabular-nums focus:border-amber-500 focus:bg-white focus:outline-none md:min-h-[40px] md:px-3 md:text-xs"
             />
           </div>
 
-          <div className="space-y-1 md:col-span-6">
+          <div className="col-span-2 space-y-1 md:col-span-6">
             <span className="block text-[11px] font-bold uppercase text-slate-500">
               Chế độ quét
             </span>
@@ -345,7 +345,7 @@ export function AnalyticsDashboard() {
                   aria-selected={modeFilter === tab.id}
                   onClick={() => setModeFilter(tab.id)}
                   className={cn(
-                    "min-h-[34px] rounded-lg px-2 py-1 text-xs font-bold transition-colors",
+                    "min-h-[40px] rounded-lg px-2 py-1 text-xs font-bold transition-transform active:scale-95 md:min-h-[34px]",
                     modeFilter === tab.id
                       ? "bg-white text-slate-950 shadow-2xs"
                       : "text-slate-600 hover:text-slate-900"
@@ -394,11 +394,11 @@ export function AnalyticsDashboard() {
       {/* Loading Skeleton */}
       {isLoading ? (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-white"
+                className="h-32 animate-pulse rounded-2xl border border-slate-200 bg-white sm:h-36"
               />
             ))}
           </div>
@@ -421,7 +421,7 @@ export function AnalyticsDashboard() {
           </p>
           <Link
             href="/scan"
-            className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-xs hover:bg-amber-400"
+            className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-xs transition-transform hover:bg-amber-400 active:scale-95"
           >
             <Camera className="h-4 w-4" />
             <span>Mở Camera Quét Thử</span>
@@ -429,23 +429,23 @@ export function AnalyticsDashboard() {
         </div>
       ) : analytics ? (
         <>
-          {/* 4 KPI Cards */}
+          {/* 4 KPI Cards (2-col on mobile, 4-col desktop) */}
           <section
             aria-label="4 chỉ số KPI thực nghiệm"
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+            className="grid grid-cols-2 gap-3 xl:grid-cols-4"
           >
             {/* Card 1: Top-1 Accuracy */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Độ chính xác Top-1
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs">
+                  Chính xác Top-1
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 sm:h-8 sm:w-8 sm:rounded-xl">
                   <Target className="h-4 w-4" />
                 </span>
               </div>
               <div className="mt-2">
-                <p className="text-3xl font-extrabold tracking-tight text-slate-950 tabular-nums">
+                <p className="text-2xl font-extrabold tracking-tight text-slate-950 tabular-nums sm:text-3xl">
                   {hasConfirmed ? `${analytics.top1_accuracy.toFixed(1)}%` : "—"}
                 </p>
                 <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
@@ -457,23 +457,23 @@ export function AnalyticsDashboard() {
                   />
                 </div>
               </div>
-              <p className="mt-2.5 text-xs text-slate-600 tabular-nums">
-                Khớp đúng ngay gợi ý đầu tiên ({confirmedScans} lượt đã chốt)
+              <p className="mt-2 text-[11px] text-slate-600 tabular-nums sm:text-xs">
+                Khớp gợi ý đầu ({confirmedScans} đã chốt)
               </p>
             </div>
 
             {/* Card 2: Top-3 Accuracy */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Độ chính xác Top-3
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs">
+                  Chính xác Top-3
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 sm:h-8 sm:w-8 sm:rounded-xl">
                   <CheckCircle2 className="h-4 w-4" />
                 </span>
               </div>
               <div className="mt-2">
-                <p className="text-3xl font-extrabold tracking-tight text-slate-950 tabular-nums">
+                <p className="text-2xl font-extrabold tracking-tight text-slate-950 tabular-nums sm:text-3xl">
                   {hasConfirmed ? `${analytics.top3_accuracy.toFixed(1)}%` : "—"}
                 </p>
                 <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
@@ -485,65 +485,64 @@ export function AnalyticsDashboard() {
                   />
                 </div>
               </div>
-              <p className="mt-2.5 text-xs text-slate-600">
-                Nằm trong Top 3 gợi ý sửa 1 chạm
+              <p className="mt-2 text-[11px] text-slate-600 sm:text-xs">
+                Nằm trong Top 3 sửa 1 chạm
               </p>
             </div>
 
             {/* Card 3: Latency Breakdown */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Độ trễ trung bình
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs">
+                  Độ trễ TB
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 sm:h-8 sm:w-8 sm:rounded-xl">
                   <Clock className="h-4 w-4" />
                 </span>
               </div>
               <div className="mt-2">
-                <p className="text-3xl font-extrabold tracking-tight text-slate-950 tabular-nums">
+                <p className="text-2xl font-extrabold tracking-tight text-slate-950 tabular-nums sm:text-3xl">
                   {analytics.avg_latency_ms} ms
                 </p>
-                <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-bold tabular-nums">
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-800">
-                    Quét đơn: {analytics.avg_latency_single_ms} ms
+                <div className="mt-2 flex flex-wrap gap-1 text-[10px] font-bold tabular-nums sm:text-[11px]">
+                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-800">
+                    Đơn: {analytics.avg_latency_single_ms}ms
                   </span>
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-800">
-                    Quét bàn: {analytics.avg_latency_multi_ms} ms
+                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-800">
+                    Bàn: {analytics.avg_latency_multi_ms}ms
                   </span>
                 </div>
               </div>
-              <p className="mt-2.5 text-xs text-slate-600">
-                Tính toàn trình từ Next.js Gateway ↔ AI Engine
+              <p className="mt-2 text-[11px] text-slate-600 sm:text-xs">
+                Toàn trình Gateway ↔ AI
               </p>
             </div>
 
             {/* Card 4: Total Scans & Correction Rate */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Tổng lượt quét &amp; sửa tay
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-slate-500 sm:text-xs">
+                  Tổng lượt quét
                 </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 sm:h-8 sm:w-8 sm:rounded-xl">
                   <Activity className="h-4 w-4" />
                 </span>
               </div>
               <div className="mt-2">
-                <p className="text-3xl font-extrabold tracking-tight text-slate-950 tabular-nums">
-                  {analytics.total_scans} lượt
+                <p className="text-2xl font-extrabold tracking-tight text-slate-950 tabular-nums sm:text-3xl">
+                  {analytics.total_scans}
                 </p>
-                <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-bold tabular-nums">
-                  <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-emerald-800">
-                    Đã chốt POS: {analytics.confirmed_scans}
+                <div className="mt-2 flex flex-wrap gap-1 text-[10px] font-bold tabular-nums sm:text-[11px]">
+                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-800">
+                    Chốt: {analytics.confirmed_scans}
                   </span>
-                  <span className="rounded-md bg-amber-50 px-2 py-0.5 text-amber-900">
-                    Sửa tay:{" "}
-                    {hasConfirmed ? `${analytics.correction_rate.toFixed(1)}%` : "—"}
+                  <span className="rounded bg-amber-50 px-1.5 py-0.5 text-amber-900">
+                    Sửa: {hasConfirmed ? `${analytics.correction_rate.toFixed(1)}%` : "—"}
                   </span>
                 </div>
               </div>
-              <p className="mt-2.5 text-xs text-slate-600">
-                Dữ liệu tổng hợp trực tiếp từ bảng scan_logs
+              <p className="mt-2 text-[11px] text-slate-600 sm:text-xs">
+                Tổng hợp từ scan_logs
               </p>
             </div>
           </section>
@@ -654,15 +653,15 @@ export function AnalyticsDashboard() {
             </section>
           </div>
 
-          {/* Most Corrected Families Table */}
+          {/* Most Corrected Families Table (Independent overflow-x-auto wrapper) */}
           <section
             aria-label="Top nhóm sản phẩm hay bị người dùng sửa lại nhất"
             className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3.5 sm:px-5 sm:py-4">
               <div>
                 <h2 className="text-base font-bold text-slate-950">
-                  Top nhóm sản phẩm hay bị người dùng sửa lại nhất
+                  Thống kê sửa tay từ scan_logs
                 </h2>
                 <p className="text-xs text-slate-600">
                   Ưu tiên chụp bổ sung thêm góc nghiêng hoặc kiểm tra ánh sáng
@@ -684,59 +683,72 @@ export function AnalyticsDashboard() {
                 </span>
               </div>
             ) : (
-              <div className="divide-y divide-slate-100">
-                {correctedList.map((item, idx) => {
-                  const weightPct = Math.max(
-                    8,
-                    Math.round(
-                      (item.correction_count / maxCorrectionCount) * 100
-                    )
-                  );
-                  return (
-                    <div
-                      key={item.family_id}
-                      className="flex flex-col gap-3 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between"
-                    >
-                      <div className="min-w-0 flex-1 space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex h-6 min-w-[28px] items-center justify-center rounded-md bg-slate-900 px-1.5 text-xs font-extrabold text-amber-400 tabular-nums">
-                            #{idx + 1}
-                          </span>
-                          <span className="truncate text-sm font-bold text-slate-900">
-                            {item.family_name}
-                          </span>
-                          <span className="rounded-md bg-rose-50 px-2 py-0.5 text-xs font-bold text-rose-700 tabular-nums">
-                            {item.correction_count} lần sửa
-                          </span>
-                        </div>
-
-                        <div className="h-2 max-w-md overflow-hidden rounded-full bg-slate-100">
-                          <div
-                            className="h-full rounded-full bg-rose-500"
-                            style={{ width: `${weightPct}%` }}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Link
-                          href={`/admin/onboarding?family_id=${item.family_id}`}
-                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
-                        >
-                          <Camera className="h-3.5 w-3.5" />
-                          <span>Bổ sung góc chụp AI</span>
-                        </Link>
-                        <Link
-                          href={`/admin/products/${item.family_id}`}
-                          className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100"
-                        >
-                          <span>Chi tiết</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                      <th className="px-4 py-2.5">Hạng</th>
+                      <th className="px-4 py-2.5">Nhóm linh kiện</th>
+                      <th className="px-4 py-2.5">Số lần sửa</th>
+                      <th className="px-4 py-2.5 text-right">Hành động</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {correctedList.map((item, idx) => {
+                      const weightPct = Math.max(
+                        8,
+                        Math.round(
+                          (item.correction_count / maxCorrectionCount) * 100
+                        )
+                      );
+                      return (
+                        <tr key={item.family_id} className="hover:bg-slate-50/70">
+                          <td className="px-4 py-3 align-middle">
+                            <span className="inline-flex h-6 min-w-[28px] items-center justify-center rounded-md bg-slate-900 px-1.5 text-xs font-extrabold text-amber-400 tabular-nums">
+                              #{idx + 1}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 align-middle">
+                            <div className="max-w-xs space-y-1.5">
+                              <p className="truncate text-sm font-bold text-slate-900">
+                                {item.family_name}
+                              </p>
+                              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                                <div
+                                  className="h-full rounded-full bg-rose-500"
+                                  style={{ width: `${weightPct}%` }}
+                                />
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 align-middle">
+                            <span className="inline-flex rounded-md bg-rose-50 px-2 py-0.5 text-xs font-bold text-rose-700 tabular-nums">
+                              {item.correction_count} lần sửa
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 align-middle">
+                            <div className="flex items-center justify-end gap-2">
+                              <Link
+                                href={`/admin/onboarding?family_id=${item.family_id}`}
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 transition-transform hover:bg-amber-400 active:scale-95"
+                              >
+                                <Camera className="h-3.5 w-3.5" />
+                                <span>Bổ sung góc AI</span>
+                              </Link>
+                              <Link
+                                href={`/admin/products/${item.family_id}`}
+                                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 transition-transform hover:bg-slate-100 active:scale-95"
+                              >
+                                <span>Chi tiết</span>
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </Link>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
             )}
           </section>
